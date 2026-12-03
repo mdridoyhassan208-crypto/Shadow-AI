@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow AI: বাংলায় কথা বলা আপনার নিজের AI সঙ্গী</title>
+<meta name="description" content="Shadow AI একটি Android অ্যাপ। বাংলায় কথা বলে, ঠোঁট ও হাত নাড়ানো 3D অ্যানিমে অ্যাভাটার আছে, আর ফোনের কাজও করে দেয়।">
+<meta property="og:title" content="Shadow AI: বাংলায় কথা বলা আপনার নিজের AI সঙ্গী">
+<meta property="og:description" content="ঠোঁট নড়ে, হাত নাড়ে, আর ফোনের কাজও করে দেয়।">
+<meta name="theme-color" content="#F2F5FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5FF; --ink:#151A3C; --ink-soft:#4A5078; --blue:#3F5BE0; --blue-deep:#2D44B8;
+  --blue-pale:#DCE4FF; --pink:#F6C3DC; --line:#C9D2F2;
+  --display:"Baloo Da 2","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75}
+a{color:var(--blue-deep)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+header.bar{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+nav.links a{margin-left:22px;text-decoration:none;color:var(--ink-soft);font-weight:500}
+nav.links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 0 64px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,5.4vw,60px);line-height:1.18;margin:0 0 18px}
+.hero p.lead{font-size:20px;color:var(--ink-soft);margin:0 0 30px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:18px;padding:14px 26px;border-radius:14px;text-decoration:none;border:2px solid var(--blue);transition:background .15s,color .15s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn.ghost{background:transparent;color:var(--blue-deep)}
+.btn.ghost:hover{background:var(--blue-pale)}
+.fine{margin:16px 0 0;font-size:15px;color:var(--ink-soft)}
+
+.stage{position:relative;aspect-ratio:3/4;max-height:78vh;width:100%;margin:0 auto}
+.stage::before{content:"";position:absolute;inset:6% 4% 2% 4%;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,var(--pink) 0,var(--blue-pale) 62%,rgba(220,228,255,0) 72%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .note{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:15px;color:var(--ink-soft)}
+.say{position:absolute;right:0;top:4px;z-index:2;font-family:var(--body);font-weight:600;font-size:16px;padding:10px 18px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue-deep);cursor:pointer}
+.say:hover{background:var(--blue-pale)}
+.say[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:0 0 14px}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.two .intro p{color:var(--ink-soft);margin:0;max-width:24em}
+dl.can{margin:0}
+dl.can dt{font-weight:600;font-size:19px;margin-top:22px}
+dl.can dt:first-child{margin-top:0}
+dl.can dd{margin:4px 0 0;color:var(--ink-soft);max-width:34em}
+
+ol.steps{list-style:none;counter-reset:s;margin:26px 0 0;padding:0;display:grid;gap:22px;max-width:40em}
+ol.steps li{counter-increment:s;padding-left:64px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:50%;
+  background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;font-size:22px;display:grid;place-items:center;line-height:1}
+ol.steps strong{display:block;font-size:19px}
+ol.steps span{color:var(--ink-soft)}
+
+.callout{background:var(--blue-pale);border-radius:20px;padding:26px 28px;max-width:44em}
+.callout p{margin:0 0 10px}
+.callout p:last-child{margin:0}
+
+details{border-bottom:1px solid var(--line);padding:16px 0;max-width:46em}
+details summary{cursor:pointer;font-weight:600;font-size:19px}
+details p{margin:10px 0 0;color:var(--ink-soft)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--ink-soft);font-size:15px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:8px}
+  .stage{max-width:420px;order:-1;max-height:64vh}
+  .two{grid-template-columns:1fr;gap:22px}
+  nav.links a:not(:last-child){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top">Shadow AI</a>
+    <nav class="links"><a href="#can">কী পারে</a><a href="#install">ইনস্টল</a><a href="#faq">প্রশ্নোত্তর</a><a href="privacy.html">গোপনীয়তা</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>বাংলায় কথা বলা আপনার নিজের AI সঙ্গী</h1>
+        <p class="lead">Shadow AI আপনার ফোনে থাকে। কথা বললে ঠোঁট নড়ে, হাত নাড়ে, আর বললে ফোনের কাজও করে দেয়।</p>
+        <div class="cta">
+          <a class="btn primary js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk">Android APK ডাউনলোড করুন</a>
+          <a class="btn ghost" href="#install">ইনস্টলের ধাপ দেখুন</a>
+        </div>
+        <p class="fine">সংস্করণ 0.89। Android 8.0 বা তার উপরে। বিনামূল্যে ডাউনলোড।</p>
+      </div>
+      <div class="stage" id="stage" aria-label="Shadow AI-এর 3D অ্যাভাটার">
+        <button class="say" id="say" type="button" aria-pressed="false" hidden>কথা বলা দেখুন</button>
+        <p class="note" id="note">অ্যাভাটার লোড হচ্ছে…</p>
+      </div>
+    </div>
+
+    <section id="can">
+      <div class="two">
+        <div class="intro">
+          <h2>কী কী পারে</h2>
+          <p>এই তালিকার সবই অ্যাপে এখন আছে। কোনোটাই ভবিষ্যতের প্রতিশ্রুতি নয়।</p>
+        </div>
+        <dl class="can">
+          <dt>কথা বলে, আবার লিখেও চলে</dt>
+          <dd>বাংলা ও ইংরেজিতে ভয়েসে কথা বলতে পারেন, বা লিখে পাঠাতে পারেন। ছবি পাঠিয়ে প্রশ্নও করা যায়।</dd>
+          <dt>ঠোঁট ও হাত নাড়ানো 3D মেয়ে</dt>
+          <dd>কথার সাথে ঠোঁট খোলে, চোখ পিটপিট করে, হাত নড়ে। দুটো অ্যাভাটার সাথেই আসে, আর নিজের তৈরি .vrm ফাইলও বসানো যায়।</dd>
+          <dt>ফোনের কাজ করে দেয়</dt>
+          <dd>অ্যাপ খোলা, মেসেজ ও কল, ব্রাইটনেসের মতো সেটিং। মেসেজ বা কল পাঠানোর আগে আপনার হ্যাঁ চায়।</dd>
+          <dt>টিভির রিমোট</dt>
+          <dd>একই Wi-Fi-তে থাকা Android TV-তে ইউটিউবে সার্চ করে ভিডিও চালাতে পারে।</dd>
+          <dt>ওয়েবসাইট বানানোর কোডিং কর্মক্ষেত্র</dt>
+          <dd>ফোনেই ওয়েবসাইটের কোড লেখা, চালিয়ে দেখা আর প্রিভিউ করা যায়।</dd>
+          <dt>মালিক চেনার গোপন পাসওয়ার্ড</dt>
+          <dd>আপনি পাসওয়ার্ড দিলে Shadow বোঝে সামনে তার নির্মাতা। পাসওয়ার্ড চ্যাটে বা ইতিহাসে থাকে না।</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>ইনস্টল করার ধাপ</h2>
+      <p style="color:var(--ink-soft);margin:0;max-width:34em">অ্যাপটি এখন Play Store-এ নেই, তাই সরাসরি এই সাইট থেকে নামাতে হয়।</p>
+      <ol class="steps">
+        <li><strong>APK ফাইল ডাউনলোড করুন</strong><span>ওপরের বোতাম চাপুন। ফাইলটি ফোনের Download ফোল্ডারে যাবে।</span></li>
+        <li><strong>ফাইলটি খুলে ইনস্টল করুন</strong><span>ফোন "অজানা উৎস থেকে ইনস্টল" অনুমতি চাইবে। অনুমতি দিন, তারপর Install চাপুন। Play Protect সতর্কবার্তা দেখালে নিচের প্রশ্নোত্তরে কারণটা লেখা আছে।</span></li>
+        <li><strong>নিজের Gemini key বসান</strong><span>অ্যাপের Settings-এ key বসালেই Shadow কথা বলা শুরু করবে। key কীভাবে পাবেন, নিচে লেখা আছে।</span></li>
+      </ol>
+      <div style="margin-top:28px"><a class="btn primary js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk">Android APK ডাউনলোড করুন</a></div>
+    </section>
+
+    <section id="key">
+      <h2>Gemini key কেন লাগে</h2>
+      <div class="callout">
+        <p>Shadow-এর বুদ্ধি আসে Google-এর Gemini থেকে। আপনি নিজের key দিলে ব্যবহারের খরচ ও সীমা আপনার নিজের Google অ্যাকাউন্টেই থাকে, আমার কাছে নয়।</p>
+        <p>key পাবেন <a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a> থেকে। Google-এর নিজস্ব নিয়ম ও সীমা সেখানে প্রযোজ্য।</p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>আপনার তথ্য কোথায় যায়</h2>
+      <div class="two" style="margin-top:20px">
+        <p style="margin:0;color:var(--ink-soft);max-width:30em">আমাদের কোনো সার্ভার নেই, তাই আপনার চ্যাট বা ফোনের তথ্য আমার কাছে জমা হয় না। অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই।</p>
+        <p style="margin:0;color:var(--ink-soft);max-width:34em">চ্যাট, স্মৃতি আর সেটিং থাকে আপনার ফোনেই। শুধু যখন Shadow-কে প্রশ্ন করেন, তখন সেই লেখা (বা ছবি, ভয়েস) আপনার বাছা AI সেবায়, সাধারণত Google Gemini-তে, যায় উত্তর আনার জন্য। কোন অনুমতি কেন লাগে, সবটা <a href="privacy.html">গোপনীয়তা নীতিতে</a> লেখা আছে।</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>প্রশ্নোত্তর</h2>
+      <details><summary>অ্যাপটা কি বিনামূল্যে?</summary><p>হ্যাঁ, ডাউনলোড ও ব্যবহার বিনামূল্যে। শুধু আপনার নিজের Gemini key লাগে।</p></details>
+      <details><summary>ইনস্টলের সময় Play Protect সতর্কবার্তা দেখাচ্ছে কেন?</summary><p>অ্যাপটি Play Store-এর বাইরে থেকে আসছে বলে Google এমন বার্তা দেখায়। অ্যাপটি ফোনের স্ক্রিন পড়া আর বোতাম চাপার মতো ক্ষমতা চায়, যা সাবধানে দেওয়ার মতো। তাই শুধু এই সাইট থেকে নামান, আর কোন অনুমতি কেন লাগে তা গোপনীয়তা নীতিতে পড়ে নিন।</p></details>
+      <details><summary>এত অনুমতি কেন লাগে?</summary><p>প্রতিটা অনুমতি একটা নির্দিষ্ট কাজের জন্য, যেমন কল করতে ফোনের অনুমতি, ছবি দেখাতে ক্যামেরা। কোনোটা না দিলে শুধু ওই কাজটা বন্ধ থাকে, বাকি অ্যাপ চলে। পুরো তালিকা গোপনীয়তা নীতিতে আছে।</p></details>
+      <details><summary>iPhone-এ চলবে?</summary><p>না, এটা শুধু Android ফোনের জন্য।</p></details>
+      <details><summary>কোন ফোনে চলবে?</summary><p>Android 8.0 বা তার উপরের ফোনে। 3D অ্যাভাটারের জন্য মাঝারি মানের ফোন হলেই চলে, তবে প্রথমবার চালাতে ইন্টারনেট লাগে।</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>© 2026 Md Ridoy Hassan</span>
+      <span><a href="privacy.html">গোপনীয়তা নীতি</a></span>
+      <span>যোগাযোগ: <a href="mailto:mdridoyhassan390@gmail.com">mdridoyhassan390@gmail.com</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ===== শুধু এই লাইনটা বদলাতে হবে: APK ডাউনলোডের লিংক ===== */
+const APK_URL = "https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk";
+document.querySelectorAll(".js-apk").forEach(a => { if (!APK_URL.startsWith("REPLACE")) a.href = APK_URL; });
+</script>
+
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/",
+"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/",
+"@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@2.1.0/lib/three-vrm.module.js"
+}}
+</script>
+<script type="module">
+const stage = document.getElementById('stage');
+const note = document.getElementById('note');
+const sayBtn = document.getElementById('say');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function giveUp(){ note.textContent = ''; }
+
+try {
+  const THREE = await import('three');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { VRMLoaderPlugin, VRMUtils } = await import('@pixiv/three-vrm');
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
+  const light = new THREE.DirectionalLight(0xffffff, Math.PI);
+  light.position.set(0.8, 1.2, 1.6);
+  scene.add(light);
+
+  let bbox = null, vrm = null, em = null; const bones = {};
+  function frame() {
+    if (!bbox) return;
+    const H = (bbox.maxY - bbox.minY) * 1.08, cy = (bbox.maxY + bbox.minY) / 2;
+    const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    const d = Math.max((H / 2) / half, (0.95 / 2) / (half * camera.aspect));
+    camera.position.set(0, cy + 0.03, d); camera.lookAt(0, cy, 0);
+  }
+  function resize() {
+    const w = Math.max(stage.clientWidth, 1), h = Math.max(stage.clientHeight, 1);
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); frame();
+    if (vrm) renderer.render(scene, camera);
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  const loader = new GLTFLoader();
+  loader.register((p) => new VRMLoaderPlugin(p));
+  loader.load('assets/shadow.vrm', (gltf) => {
+    vrm = gltf.userData.vrm;
+    try { VRMUtils.removeUnnecessaryVertices(gltf.scene); } catch (e) {}
+    try { VRMUtils.combineSkeletons(gltf.scene); } catch (e) {}
+    VRMUtils.rotateVRM0(vrm);
+    vrm.scene.traverse((o) => { o.frustumCulled = false; });
+    scene.add(vrm.scene);
+    const h = vrm.humanoid;
+    ['spine','chest','neck','head','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftHand','rightHand']
+      .forEach((n) => { bones[n] = h.getNormalizedBoneNode(n); });
+    ['Thumb','Index','Middle','Ring','Little'].forEach((f) => ['left','right'].forEach((s) => ['Proximal','Intermediate'].forEach((j) => {
+      const k = s + f + j; bones[k] = h.getNormalizedBoneNode(k); })));
+    em = vrm.expressionManager;
+    if (vrm.lookAt) vrm.lookAt.target = camera;
+    vrm.scene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(vrm.scene);
+    bbox = { minY: box.min.y, maxY: box.max.y };
+    pose(0, 0); frame(); vrm.update(0); renderer.render(scene, camera);
+    note.textContent = '';
+    if (!reduce) sayBtn.hidden = false;
+    if (!reduce) renderer.setAnimationLoop(tick);
+  }, undefined, () => giveUp());
+
+  const rot = (b, x, y, z) => { if (b) { b.rotation.x = x; b.rotation.y = y; b.rotation.z = z; } };
+  const setE = (n, v) => { try { if (em) em.setValue(n, v); } catch (e) {} };
+
+  let talking = false, talkUntil = 0, mouth = 0, sp = 0, hv = 0, blinkT = 2.5, blinkP = -1, last = 0, t = 0;
+  function pose(time, s) {
+    const br = Math.sin(time * 1.5);
+    rot(bones.spine, 0.01 * br, 0.02 * Math.sin(time * 0.4), 0);
+    rot(bones.chest, 0.015 * br, 0, 0);
+    rot(bones.neck, 0.02 * Math.sin(time * 0.7), 0.03 * Math.sin(time * 0.5), 0);
+    rot(bones.head, 0.03 * Math.sin(time * 0.9) + s * 0.05 * Math.sin(time * 5), 0.07 * Math.sin(time * 0.45) + s * 0.05 * Math.sin(time * 2.3), 0.02 * Math.sin(time * 0.6));
+    const gL = s * (0.5 + 0.5 * Math.sin(time * 1.3)), gR = s * (0.5 + 0.5 * Math.sin(time * 1.7 + 1.9));
+    rot(bones.leftUpperArm, 0.08 + gL * 0.55, 0, 1.2 + 0.03 * Math.sin(time * 0.8) - gL * 0.12);
+    rot(bones.rightUpperArm, 0.08 + gR * 0.6, 0, -1.2 - 0.03 * Math.sin(time * 0.8 + 1.5) + gR * 0.12);
+    rot(bones.leftLowerArm, 0, -(0.22 + gL * (0.85 + 0.2 * Math.sin(time * 5))), 0);
+    rot(bones.rightLowerArm, 0, 0.22 + gR * (0.95 + 0.2 * Math.sin(time * 5.6 + 1)), 0);
+    rot(bones.leftHand, 0, 0, 0.05 * Math.sin(time * 1.1) + gL * 0.3 * Math.sin(time * 6));
+    rot(bones.rightHand, 0, 0, -0.05 * Math.sin(time * 1.3) - gR * 0.3 * Math.sin(time * 6.5));
+    ['left','right'].forEach((side) => { const sg = side === 'left' ? 1 : -1;
+      ['Index','Middle','Ring','Little','Thumb'].forEach((f) => ['Proximal','Intermediate'].forEach((j) => rot(bones[side + f + j], 0, 0, sg * 0.18))); });
+  }
+  function tick(ts) {
+    if (document.hidden || ts - last < 33) return;
+    const dt = Math.min((ts - last) / 1000, 0.1); last = ts; t += dt;
+    if (talking && ts > talkUntil) { talking = false; sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.textContent = 'কথা বলা দেখুন'; }
+    const target = talking ? 0.25 + 0.45 * Math.abs(Math.sin(t * 9)) * (0.6 + 0.4 * Math.sin(t * 3.1)) : 0;
+    mouth += (target - mouth) * Math.min(1, dt * 18);
+    sp += (Math.min(1, mouth * 3) - sp) * Math.min(1, dt * 4);
+    pose(t, sp);
+    blinkT -= dt; if (blinkT <= 0 && blinkP < 0) blinkP = 0;
+    let blink = 0;
+    if (blinkP >= 0) { blinkP += dt / 0.16; blink = blinkP < 0.5 ? blinkP * 2 : Math.max(0, 2 - blinkP * 2);
+      if (blinkP >= 1) { blinkP = -1; blinkT = 2 + Math.random() * 3.5; } }
+    setE('blink', blink); setE('aa', Math.min(1, mouth * 1.2));
+    setE('ih', Math.min(1, mouth * 0.35 * (0.5 + 0.5 * Math.sin(t * 13))));
+    setE('ou', Math.min(1, mouth * 0.3 * (0.5 + 0.5 * Math.sin(t * 9 + 1))));
+    hv += ((sp < 0.05 ? 0.2 : 0) - hv) * Math.min(1, dt * 6); setE('happy', hv);
+    vrm.update(dt); renderer.render(scene, camera);
+  }
+  sayBtn.addEventListener('click', () => {
+    talking = true; talkUntil = performance.now() + 5000;
+    sayBtn.setAttribute('aria-pressed', 'true'); sayBtn.textContent = 'কথা বলছে…';
+  });
+} catch (e) { giveUp(); }
+</script>
+</body>
+</html>
