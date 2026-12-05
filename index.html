@@ -7,233 +7,293 @@
 <meta name="description" content="Shadow AI একটি Android অ্যাপ। বাংলায় কথা বলে, ঠোঁট ও হাত নাড়ানো 3D অ্যানিমে অ্যাভাটার আছে, আর ফোনের কাজও করে দেয়।">
 <meta property="og:title" content="Shadow AI: বাংলায় কথা বলা আপনার নিজের AI সঙ্গী">
 <meta property="og:description" content="ঠোঁট নড়ে, হাত নাড়ে, আর ফোনের কাজও করে দেয়।">
-<meta name="theme-color" content="#0A0C1E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239A8CFF'/%3E%3Cstop offset='1' stop-color='%23FF9FCB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0C1E'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#070A24">
+<link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500..800&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500..800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0A0C1E; --text:#ECEEFF; --muted:#A8ADD2; --violet:#9A8CFF; --violet-soft:#C2BAFF; --rose:#FF9FCB;
-  --glass:rgba(255,255,255,.06); --glass-strong:rgba(255,255,255,.10);
-  --edge:rgba(255,255,255,.16); --edge-soft:rgba(255,255,255,.09);
-  --display:"Anek Bangla","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
-  --body:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  --bg:#070A24; --bg2:#0B1038; --text:#F2F4FF; --muted:#B9BEE6;
+  --cyan:#2BE4FF; --cyan-soft:#8CF1FF; --violet:#7B4DFF; --violet-soft:#B79BFF; --pink:#FF7FD0;
+  --card:linear-gradient(160deg,rgba(40,50,150,.42),rgba(14,18,70,.72));
+  --edge:rgba(43,228,255,.55);
+  --display:"Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;
+  --body:"Noto Sans Bengali","Anek Bangla",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.85;overflow-x:hidden;position:relative}
-/* glow behind the glass: gives the blur something to frost */
-.glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
-.glow i:nth-child(1){width:560px;height:560px;right:-120px;top:-80px;background:#6F5CFF}
-.glow i:nth-child(2){width:440px;height:440px;right:18%;top:260px;background:#FF7FBC;opacity:.30}
-.glow i:nth-child(3){width:520px;height:520px;left:-180px;top:900px;background:#3A4DE0;opacity:.40}
-.glow i:nth-child(4){width:480px;height:480px;right:-160px;top:1700px;background:#8A55FF;opacity:.35}
-.glow i:nth-child(5){width:520px;height:520px;left:-200px;top:2700px;background:#FF7FBC;opacity:.22}
-a{color:var(--violet-soft)}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;scroll-padding-top:96px;box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:var(--body);font-size:17px;line-height:1.7;overflow-x:hidden;
+  background:
+   radial-gradient(900px 600px at 82% 4%,rgba(123,77,255,.55),transparent 60%),
+   radial-gradient(700px 500px at 8% 38%,rgba(43,228,255,.16),transparent 65%),
+   radial-gradient(900px 600px at 90% 70%,rgba(123,77,255,.30),transparent 65%),
+   linear-gradient(180deg,#070A24,#0A0F36 45%,#070A24)}
+a{color:var(--cyan-soft)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* glass surface */
-.glass{background:var(--glass);border:1px solid var(--edge-soft);border-top-color:var(--edge);border-radius:24px;
-  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -30px rgba(0,0,0,.6)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,34,70,.92)}}
+/* neon card */
+.card{position:relative;background:var(--card);border:1.5px solid var(--edge);border-radius:20px;
+  box-shadow:0 0 0 1px rgba(123,77,255,.35) inset,0 0 26px -6px rgba(43,228,255,.55),0 18px 50px -28px #000;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 
-/* top bar */
-header.bar{position:sticky;top:12px;z-index:20;margin-top:12px;display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:999px}
-.brand{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.2px;color:var(--text);text-decoration:none}
-nav.links{display:flex;align-items:center;gap:4px}
-nav.links a{padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;font-size:16px;transition:background .15s,color .15s}
-nav.links a:hover{color:var(--text);background:var(--glass-strong)}
+/* header */
+header.bar{position:sticky;top:10px;z-index:30;margin-top:10px;display:flex;align-items:center;gap:14px;padding:9px 12px 9px 12px;border-radius:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.3px;white-space:nowrap}
+.logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);box-shadow:0 0 16px rgba(43,228,255,.7)}
+.brand b{color:var(--cyan)}
+nav.links{display:flex;align-items:center;gap:6px;margin:0 auto}
+nav.links a{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:15px;border:1px solid rgba(43,228,255,.35);background:rgba(20,28,100,.45)}
+nav.links a:hover{background:rgba(43,228,255,.18);border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:17px;padding:12px 24px;border-radius:14px;text-decoration:none;color:#fff;
+  border:1.5px solid var(--cyan);background:linear-gradient(180deg,rgba(43,228,255,.25),rgba(43,100,255,.28));box-shadow:0 0 20px -2px rgba(43,228,255,.7),inset 0 0 12px rgba(43,228,255,.25)}
+.btn:hover{box-shadow:0 0 30px 0 rgba(43,228,255,.95),inset 0 0 16px rgba(43,228,255,.4)}
+.btn.primary{background:linear-gradient(180deg,#6BEFFF,#2BC4F5);color:#04123A;border-color:#B9F8FF;font-size:18px;padding:14px 26px}
+.btn.primary:hover{background:linear-gradient(180deg,#8CF4FF,#3DD0FF)}
+.btn.small{padding:10px 18px;font-size:15px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 88px}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,74px);line-height:1.22;letter-spacing:-.01em;margin:0 0 22px}
-.hero p.lead{font-size:20px;color:var(--muted);margin:0 0 32px;max-width:28em}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;align-items:center;padding:34px 0 18px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.6vw,66px);line-height:1.18;margin:0 0 18px;text-shadow:0 0 28px rgba(123,77,255,.7)}
+.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(43,228,255,.8)}
+.hero p.lead{font-size:20px;margin:0 0 24px;max-width:25em;color:var(--text)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:18px;padding:15px 28px;border-radius:999px;text-decoration:none;border:1px solid transparent;transition:background .15s,box-shadow .15s,border-color .15s}
-.btn.primary{background:var(--text);color:var(--ink);box-shadow:0 12px 40px -10px rgba(154,140,255,.7),inset 0 1px 0 #fff}
-.btn.primary:hover{background:#fff;box-shadow:0 14px 48px -8px rgba(154,140,255,.9),inset 0 1px 0 #fff}
-.btn.ghost{color:var(--text);background:var(--glass);border-color:var(--edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.btn.ghost:hover{background:var(--glass-strong)}
-.fine{margin:18px 0 0;font-size:15px;color:var(--muted)}
-ul.trust{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
-ul.trust li{font-size:15px;padding:4px 14px 4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge-soft);color:var(--text);display:flex;align-items:center;gap:8px;line-height:1.7}
-ul.trust li::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--rose))}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px;border-radius:14px;font-size:15px;color:var(--text)}
+.pill .i{color:#7DDC5B;font-size:22px}
 
-/* avatar stage: HUD rings behind the character */
-.stage{position:relative;aspect-ratio:3/4;max-height:80vh;width:100%;margin:0 auto;isolation:isolate}
-.halo{position:absolute;left:50%;top:46%;width:min(118%,580px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
-.halo::before{content:"";position:absolute;inset:0;border-radius:50%;
-  background:repeating-conic-gradient(rgba(194,186,255,.6) 0 .5deg,transparent .5deg 5deg);
-  -webkit-mask:radial-gradient(circle,transparent 66%,#000 66.4%,#000 68.6%,transparent 69%);
-  mask:radial-gradient(circle,transparent 66%,#000 66.4%,#000 68.6%,transparent 69%);
-  animation:spin 160s linear infinite}
-.halo::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(194,186,255,.28);
-  background:radial-gradient(circle at 50% 42%,rgba(255,159,203,.28),rgba(154,140,255,.16) 55%,rgba(154,140,255,0) 72%);
-  box-shadow:inset 0 0 90px rgba(154,140,255,.22)}
+/* avatar stage */
+.stage{position:relative;aspect-ratio:3/4;max-height:78vh;width:100%;max-width:480px;margin:0 auto;isolation:isolate;overflow:hidden}
+.halo{position:absolute;left:50%;top:48%;width:min(120%,560px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,77,255,.55),rgba(43,228,255,.12) 55%,transparent 70%)}
+.halo::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px dashed rgba(43,228,255,.5);animation:spin 90s linear infinite}
+.halo::after{content:"";position:absolute;inset:16%;border-radius:50%;border:1.5px solid rgba(183,155,255,.5);box-shadow:0 0 40px rgba(123,77,255,.5) inset}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}
 .stage .note{position:absolute;left:0;right:0;bottom:10px;z-index:2;text-align:center;font-size:15px;color:var(--muted);margin:0}
-.say{position:absolute;right:0;top:4px;z-index:3;font-family:var(--body);font-weight:600;font-size:16px;padding:10px 20px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-strong);color:var(--text);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.say:hover{background:rgba(255,255,255,.16)}
-.say[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--ink)}
+.orb{position:absolute;right:-4%;top:6%;width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;z-index:2;
+  font-family:var(--display);font-weight:800;line-height:1.05;font-size:clamp(16px,2.4vw,28px);border:2px solid var(--cyan);
+  background:radial-gradient(circle,rgba(43,228,255,.22),rgba(123,77,255,.35));box-shadow:0 0 30px rgba(43,228,255,.8),inset 0 0 24px rgba(43,228,255,.5)}
+.orb b{display:block;font-size:1.7em;color:var(--cyan-soft)}
+.say{position:absolute;left:0;top:4px;z-index:3;font-family:var(--body);font-weight:700;font-size:15px;padding:9px 18px;border-radius:12px;border:1.5px solid var(--cyan);background:rgba(10,16,70,.7);color:var(--text);cursor:pointer}
+.say:hover{background:rgba(43,228,255,.2)}
+.say[aria-pressed="true"]{background:var(--cyan);color:#04123A}
 
-/* sections */
-section{padding:56px 0 64px}
-section h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.3;margin:0 0 14px;letter-spacing:-.005em}
-.lede{color:var(--muted);margin:0;max-width:30em}
+.heroimg{position:relative;max-width:500px;margin:0 auto;border-radius:26px;border:2px solid var(--cyan);overflow:hidden;box-shadow:0 0 40px rgba(43,228,255,.55),0 0 90px rgba(123,77,255,.5)}
+.heroimg img{display:block;width:100%;height:auto}
+/* chips */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:14px;padding:16px 18px;font-weight:700;font-size:17px}
+.chips .i{font-size:36px;color:var(--cyan)}
 
-/* capabilities */
-.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
-.two .intro{position:sticky;top:104px}
-dl.can{margin:0;padding:8px 28px;border-radius:28px}
-dl.can .row{padding:22px 0;border-bottom:1px solid var(--edge-soft)}
-dl.can .row:last-child{border-bottom:0}
-dl.can dt{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.5}
-dl.can dd{margin:4px 0 0;color:var(--muted);max-width:34em}
+/* section title */
+.sec{padding:30px 0 6px}
+.title{display:flex;align-items:center;gap:16px;margin:0 0 6px}
+.title::before,.title::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--cyan));box-shadow:0 0 10px var(--cyan)}
+.title::after{background:linear-gradient(270deg,transparent,var(--cyan))}
+.title h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,42px);color:var(--cyan-soft);text-shadow:0 0 18px rgba(43,228,255,.6);white-space:nowrap}
+.sub{text-align:center;margin:0 0 18px;color:var(--text);font-size:16px}
 
-/* install: this one is a real sequence, so it is numbered */
-ol.steps{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;gap:26px;max-width:42em}
-ol.steps li{counter-increment:s;padding:20px 24px 20px 84px;position:relative;border-radius:22px;background:var(--glass);border:1px solid var(--edge-soft);border-top-color:var(--edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-ol.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:46px;height:46px;border-radius:50%;
-  background:linear-gradient(135deg,var(--violet),var(--rose));color:var(--ink);font-family:var(--display);font-weight:700;font-size:22px;display:grid;place-items:center;line-height:1}
-ol.steps strong{display:block;font-size:19px}
-ol.steps span{color:var(--muted)}
-.install-cta{margin-top:30px}
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{display:flex;gap:14px;padding:18px;align-items:flex-start}
+.feat .ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:32px;color:var(--cyan);border:1.5px solid rgba(43,228,255,.6);background:rgba(43,228,255,.08);flex:none}
+.feat h3{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:19px;line-height:1.4}
+.feat p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
 
-.callout{padding:30px 32px;max-width:46em}
-.callout p{margin:0 0 12px}
-.callout p:last-child{margin:0}
+/* install */
+.install{display:grid;grid-template-columns:1fr 1px 280px;gap:18px;align-items:center;padding:22px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:s}
+ol.steps li{counter-increment:s;text-align:center;position:relative;padding:0 8px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;margin:0 auto 8px;border-radius:50%;background:var(--cyan);color:#04123A;font-weight:800;font-size:20px;box-shadow:0 0 16px var(--cyan)}
+ol.steps li:not(:last-child)::after{content:"➜";position:absolute;right:-14px;top:42px;color:var(--cyan);font-size:22px}
+ol.steps strong{display:block;font-size:17px;line-height:1.4}
+ol.steps span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.vr{width:1px;align-self:stretch;background:rgba(43,228,255,.35)}
+.dl{text-align:center}
+.dl p{margin:10px 0 0;font-size:14px;color:var(--text)}
 
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;padding:30px 32px;border-radius:28px}
-.cols p{margin:0;color:var(--muted);max-width:34em}
+/* two cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.info{padding:22px;display:flex;gap:18px;align-items:flex-start}
+.info .big{font-size:76px;flex:none;color:var(--cyan)}
+.info h3{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:23px;color:var(--cyan-soft)}
+.info p{margin:0 0 10px;font-size:15px;line-height:1.65;color:var(--text)}
+.link{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--cyan);text-decoration:none;font-size:14px;font-weight:600;color:var(--cyan-soft)}
+.gmark{width:76px;height:76px;flex:none}
 
-details{border-bottom:1px solid var(--edge-soft);padding:18px 0;max-width:46em}
-details summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center}
+/* faq + brand */
+.faqrow{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:20px;align-items:stretch}
+.faq{padding:20px}
+.faq h2{margin:0 0 12px;font-family:var(--display);font-weight:800;font-size:30px;color:var(--cyan-soft);display:flex;align-items:center;gap:10px}
+details{border:1.5px solid rgba(43,228,255,.55);border-radius:12px;background:rgba(10,16,70,.55);margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:9px 14px}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";font-family:var(--display);font-size:28px;line-height:1;color:var(--violet-soft);flex:none}
-details[open] summary::after{content:"\2212"}
-details p{margin:10px 0 0;color:var(--muted)}
+details summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--cyan);border-bottom:2.5px solid var(--cyan);transform:rotate(45deg);flex:none;margin-top:-4px}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details p{margin:0;padding:0 14px 12px;color:var(--muted);font-size:15px}
+.closing{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 18px;min-height:260px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(40,50,150,.2),rgba(14,18,70,.6)),
+  repeating-linear-gradient(90deg,transparent 0 22px,rgba(43,228,255,.07) 22px 24px)}
+.closing .logo{width:96px;height:96px;margin-bottom:10px}
+.closing h3{margin:0;font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:.5px}
+.closing h3 b{color:var(--cyan)}
+.closing p{margin:4px 0 14px;font-size:19px;font-weight:600}
+.copy{font-size:14px;color:var(--text);line-height:1.8}
+.copy a{color:var(--text)}
 
-footer{margin-top:24px;padding:26px 0 52px;color:var(--muted);font-size:15px}
-footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding:20px 28px;border-radius:999px}
+footer{padding:20px 0 40px}
 
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:28px;gap:20px}
-  .stage{max-width:420px;order:-1;max-height:64vh}
-  .halo{width:100%}
-  .two{grid-template-columns:1fr;gap:22px}
-  .two .intro{position:static}
-  .cols{grid-template-columns:1fr}
-  nav.links a:not(:last-child){display:none}
-  footer .row{border-radius:28px}
-  dl.can{padding:4px 22px}
-  ol.steps li{padding:18px 20px 18px 78px}
+@media (max-width:900px){
+  nav.links{display:none}
+  header.bar{justify-content:space-between}
+  .hero{grid-template-columns:1fr;padding-top:18px}
+  .heroimg{order:-1;max-width:420px}
+  .orb{right:0;width:26%}
+  .chips{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .install{grid-template-columns:1fr}
+  .vr{display:none}
+  ol.steps{grid-template-columns:1fr;gap:16px}
+  ol.steps li:not(:last-child)::after{content:"▼";position:static;display:block;margin-top:8px;font-size:16px}
+  .two,.faqrow{grid-template-columns:1fr}
+  .title h2{white-space:normal;text-align:center}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halo::before{animation:none}.btn,nav.links a{transition:none}}
+@media (max-width:480px){
+  .brand{font-size:22px}.logo{width:40px;height:40px}
+  .btn.small{padding:9px 12px;font-size:14px}
+  .chips li{padding:12px;font-size:15px;gap:10px}.chips .i{font-size:28px}
+  .info{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halo::before{animation:none}}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+<symbol id="i-noad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-3 3l2 2m-5 1l2 2"/></symbol>
+<symbol id="i-droid" viewBox="0 0 24 24"><path d="M5 10h14v8a2 2 0 01-2 2H7a2 2 0 01-2-2zM5 10a7 7 0 0114 0M8 4L6.5 2M16 4l1.5-2M2.5 11v5M21.5 11v5"/><path d="M9.5 7h.01M14.5 7h.01"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></symbol>
+<symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20a7 7 0 0114 0M4 11v-1a8 8 0 0116 0v1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4M10.5 8.5l4 2.5-4 2.5z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3M12 15v2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+</defs>
+</svg>
 <div class="wrap">
-  <header class="bar glass">
-    <a class="brand" href="#top">Shadow AI</a>
-    <nav class="links"><a href="#can">কী পারে</a><a href="#install">ইনস্টল</a><a href="#faq">প্রশ্নোত্তর</a><a href="privacy.html">গোপনীয়তা</a></nav>
+  <header class="bar card">
+    <a class="brand" href="#top"><img class="logo" src="assets/logo.jpg" alt="" width="48" height="48">SHADOW <b>AI</b></a>
+    <nav class="links" aria-label="প্রধান মেনু">
+      <a href="#top"><svg class="i"><use href="#i-home"/></svg>হোম</a>
+      <a href="#avatar"><svg class="i"><use href="#i-face"/></svg>3D</a>
+      <a href="#can"><svg class="i"><use href="#i-grid"/></svg>কীকী পারে</a>
+      <a href="#install"><svg class="i"><use href="#i-dl"/></svg>ইনস্টল</a>
+      <a href="privacy.html"><svg class="i"><use href="#i-shield"/></svg>গোপনীয়তা</a>
+      <a href="#faq"><svg class="i"><use href="#i-help"/></svg>প্রশ্নোত্তর</a>
+    </nav>
+    <a class="btn small js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk"><svg class="i"><use href="#i-dl"/></svg>APK ডাউনলোড</a>
   </header>
 
   <main id="top">
     <div class="hero">
       <div>
-        <h1>বাংলায় কথা বলা আপনার নিজের AI সঙ্গী</h1>
+        <h1>বাংলায় কথা বলা<br>আপনার নিজের <em>AI সঙ্গী</em></h1>
         <p class="lead">Shadow AI আপনার ফোনে থাকে। কথা বললে ঠোঁট নড়ে, হাত নাড়ে, আর বললে ফোনের কাজও করে দেয়।</p>
         <div class="cta">
-          <a class="btn primary js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk">Android APK ডাউনলোড করুন</a>
-          <a class="btn ghost" href="#install">ইনস্টলের ধাপ দেখুন</a>
+          <a class="btn primary js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk"><svg class="i"><use href="#i-dl"/></svg>Android APK ডাউনলোড করুন</a>
+          <a class="btn" href="#install"><svg class="i"><use href="#i-play"/></svg>ইনস্টলের ধাপ দেখুন</a>
         </div>
-        <p class="fine">সংস্করণ <span class="js-ver">0.89</span><span class="js-size"></span>। Android 8.0 বা তার উপরে। বিনামূল্যে ডাউনলোড।</p>
-        <ul class="trust">
-          <li>বিজ্ঞাপন নেই</li>
-          <li>চ্যাট থাকে আপনার ফোনেই</li>
-          <li>নিজের Gemini key</li>
-        </ul>
+        <div class="pill card"><svg class="i"><use href="#i-droid"/></svg><span>সংস্করণ <span class="js-ver">0.89</span><span class="js-size"></span> • Android 8.0 বা তার উপরে • বিনামূল্যে ডাউনলোড</span></div>
       </div>
-      <div class="stage" id="stage" aria-label="Shadow AI-এর 3D অ্যাভাটার">
+      <div class="heroimg"><img src="assets/hero.jpg" alt="Shadow AI অ্যানিমে সঙ্গী" width="900" height="1000" fetchpriority="high"></div>
+    </div>
+
+    <ul class="chips">
+      <li class="card"><svg class="i"><use href="#i-noad"/></svg>বিজ্ঞাপন নেই</li>
+      <li class="card"><svg class="i"><use href="#i-phone"/></svg>চ্যাট থাকে আপনার ফোনেই</li>
+      <li class="card"><svg class="i"><use href="#i-key"/></svg>নিজের Gemini key</li>
+      <li class="card"><svg class="i"><use href="#i-droid"/></svg>Android 8.0+</li>
+    </ul>
+
+    <section class="sec" id="avatar">
+      <div class="title"><h2>3D অ্যাভাটার</h2></div>
+      <p class="sub">কথার সাথে ঠোঁট খোলে, চোখ পিটপিট করে, হাত নড়ে।</p>
+      <div class="stage card" id="stage" aria-label="Shadow AI-এর 3D অ্যাভাটার" style="border-radius:26px">
         <div class="halo" aria-hidden="true"></div>
         <button class="say" id="say" type="button" aria-pressed="false" hidden>কথা বলা দেখুন</button>
         <p class="note" id="note">অ্যাভাটার লোড হচ্ছে…</p>
       </div>
-    </div>
+    </section>
 
-    <section id="can">
-      <div class="two">
-        <div class="intro">
-          <h2>কী কী পারে</h2>
-          <p class="lede">এই তালিকার সবই অ্যাপে এখন আছে। কোনোটাই ভবিষ্যতের প্রতিশ্রুতি নয়।</p>
+    <section class="sec" id="can">
+      <div class="title"><h2>কী কী পারে</h2></div>
+      <p class="sub">এই তালিকার সবই অ্যাপে এখন আছে। কোনোটাই ভবিষ্যতের প্রতিশ্রুতি নয়।</p>
+      <div class="grid3">
+        <div class="feat card"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><div><h3>কথা বলে, আবার লিখেও চলে</h3><p>বাংলা ও ইংরেজিতে ভয়েসে কথা বলতে পারেন, বা লিখে পাঠাতে পারেন। ছবি পাঠিয়ে প্রশ্নও করা যায়।</p></div></div>
+        <div class="feat card"><span class="ico"><svg class="i"><use href="#i-face"/></svg></span><div><h3>ঠোঁট ও হাত নাড়ানো 3D মেয়ে</h3><p>কথার সাথে ঠোঁট খোলে, চোখ পিটপিট করে, হাত নড়ে। দুটো অ্যাভাটার সাথেই আসে, আর নিজের তৈরি .vrm ফাইলও বসানো যায়।</p></div></div>
+        <div class="feat card"><span class="ico"><svg class="i"><use href="#i-gear"/></svg></span><div><h3>ফোনের কাজ করে দেয়</h3><p>অ্যাপ খোলা, মেসেজ ও কল, ব্রাইটনেসের মতো সেটিং। মেসেজ বা কল পাঠানোর আগে আপনার হ্যাঁ চায়।</p></div></div>
+        <div class="feat card"><span class="ico"><svg class="i"><use href="#i-tv"/></svg></span><div><h3>টিভির রিমোট</h3><p>একই Wi-Fi-তে থাকা Android TV-তে ইউটিউবে সার্চ করে ভিডিও চালাতে পারে।</p></div></div>
+        <div class="feat card"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span><div><h3>ওয়েবসাইট বানানোর কোডিং কর্মক্ষেত্র</h3><p>ফোনেই ওয়েবসাইটের কোড লেখা, চালিয়ে দেখা আর প্রিভিউ করা যায়।</p></div></div>
+        <div class="feat card"><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><div><h3>মালিক চেনার গোপন পাসওয়ার্ড</h3><p>আপনি পাসওয়ার্ড দিলে Shadow বোঝে সামনে তার নির্মাতা। পাসওয়ার্ড চ্যাটে বা ইতিহাসে থাকে না।</p></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="install">
+      <div class="title"><h2>ইনস্টল করার ধাপ</h2></div>
+      <div class="install card">
+        <ol class="steps">
+          <li><strong>APK ফাইল ডাউনলোড করুন</strong><span>ওপরের বোতাম চাপুন। ফাইলটি ফোনের Download ফোল্ডারে যাবে।</span></li>
+          <li><strong>ফাইলটি খুলে ইনস্টল করুন</strong><span>"অজানা উৎস থেকে ইনস্টল" অনুমতি দিয়ে Install চাপুন। Play Protect সতর্কবার্তার কারণ নিচের প্রশ্নোত্তরে আছে।</span></li>
+          <li><strong>নিজের Gemini key বসান</strong><span>অ্যাপের Settings-এ key বসালেই Shadow কথা বলা শুরু করবে।</span></li>
+        </ol>
+        <div class="vr"></div>
+        <div class="dl">
+          <a class="btn primary js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk"><svg class="i"><use href="#i-dl"/></svg>Android APK ডাউনলোড করুন</a>
+          <p>অ্যাপটি এখন Play Store-এ নেই, তাই সরাসরি এই সাইট থেকে নামাতে হয়।</p>
         </div>
-        <dl class="can glass">
-          <div class="row"><dt>কথা বলে, আবার লিখেও চলে</dt>
-          <dd>বাংলা ও ইংরেজিতে ভয়েসে কথা বলতে পারেন, বা লিখে পাঠাতে পারেন। ছবি পাঠিয়ে প্রশ্নও করা যায়।</dd></div>
-          <div class="row"><dt>ঠোঁট ও হাত নাড়ানো 3D মেয়ে</dt>
-          <dd>কথার সাথে ঠোঁট খোলে, চোখ পিটপিট করে, হাত নড়ে। দুটো অ্যাভাটার সাথেই আসে, আর নিজের তৈরি .vrm ফাইলও বসানো যায়।</dd></div>
-          <div class="row"><dt>ফোনের কাজ করে দেয়</dt>
-          <dd>অ্যাপ খোলা, মেসেজ ও কল, ব্রাইটনেসের মতো সেটিং। মেসেজ বা কল পাঠানোর আগে আপনার হ্যাঁ চায়।</dd></div>
-          <div class="row"><dt>টিভির রিমোট</dt>
-          <dd>একই Wi-Fi-তে থাকা Android TV-তে ইউটিউবে সার্চ করে ভিডিও চালাতে পারে।</dd></div>
-          <div class="row"><dt>ওয়েবসাইট বানানোর কোডিং কর্মক্ষেত্র</dt>
-          <dd>ফোনেই ওয়েবসাইটের কোড লেখা, চালিয়ে দেখা আর প্রিভিউ করা যায়।</dd></div>
-          <div class="row"><dt>মালিক চেনার গোপন পাসওয়ার্ড</dt>
-          <dd>আপনি পাসওয়ার্ড দিলে Shadow বোঝে সামনে তার নির্মাতা। পাসওয়ার্ড চ্যাটে বা ইতিহাসে থাকে না।</dd></div>
-        </dl>
       </div>
     </section>
 
-    <section id="install">
-      <h2>ইনস্টল করার ধাপ</h2>
-      <p class="lede">অ্যাপটি এখন Play Store-এ নেই, তাই সরাসরি এই সাইট থেকে নামাতে হয়।</p>
-      <ol class="steps">
-        <li><strong>APK ফাইল ডাউনলোড করুন</strong><span>ওপরের বোতাম চাপুন। ফাইলটি ফোনের Download ফোল্ডারে যাবে।</span></li>
-        <li><strong>ফাইলটি খুলে ইনস্টল করুন</strong><span>ফোন "অজানা উৎস থেকে ইনস্টল" অনুমতি চাইবে। অনুমতি দিন, তারপর Install চাপুন। Play Protect সতর্কবার্তা দেখালে নিচের প্রশ্নোত্তরে কারণটা লেখা আছে।</span></li>
-        <li><strong>নিজের Gemini key বসান</strong><span>অ্যাপের Settings-এ key বসালেই Shadow কথা বলা শুরু করবে। key কীভাবে পাবেন, নিচে লেখা আছে।</span></li>
-      </ol>
-      <div class="install-cta"><a class="btn primary js-apk" href="https://github.com/mdridoyhassan208-crypto/Shadow-AI/releases/download/v0.89/ShadowAI_v89.apk">Android APK ডাউনলোড করুন</a></div>
-    </section>
-
-    <section id="key">
-      <h2>Gemini key কেন লাগে</h2>
-      <div class="callout glass">
-        <p>Shadow-এর বুদ্ধি আসে Google-এর Gemini থেকে। আপনি নিজের key দিলে ব্যবহারের খরচ ও সীমা আপনার নিজের Google অ্যাকাউন্টেই থাকে, আমার কাছে নয়।</p>
-        <p>key পাবেন <a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a> থেকে। Google-এর নিজস্ব নিয়ম ও সীমা সেখানে প্রযোজ্য।</p>
+    <div class="two" id="key">
+      <div class="info card">
+        <svg class="gmark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37a13 13 0 010-26c3.3 0 6.3 1.2 8.6 3.2l6-6A21.9 21.9 0 0024 2a22 22 0 100 44c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/><path fill="#EA4335" d="M6.300 14.700l7 5.100A13 13 0 0124 11c3.300 0 6.300 1.200 8.600 3.200l6-6A22 22 0 006.300 14.700z"/><path fill="#FBBC05" d="M2 24c0 3.500.8 6.800 2.300 9.700l7.600-5.900A13 13 0 0111 24c0-1.500.3-3 .8-4.300l-7.500-5.800A22 22 0 002 24z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7-5.400A13 13 0 0111.900 28l-7.600 5.800A22 22 0 0024 46z"/></svg>
+        <div><h3>Gemini key কেন লাগে</h3><p>Shadow-এর বুদ্ধি আসে Google-এর Gemini থেকে। আপনি নিজের key দিলে ব্যবহারের খরচ ও সীমা আপনার নিজের Google অ্যাকাউন্টেই থাকে, আমার কাছে নয়।</p><a class="link" href="https://aistudio.google.com/apikey" rel="noopener">Key পাবেন: Google AI Studio থেকে →</a></div>
       </div>
-    </section>
-
-    <section id="privacy">
-      <h2>আপনার তথ্য কোথায় যায়</h2>
-      <div class="cols glass">
-        <p>আমাদের কোনো সার্ভার নেই, তাই আপনার চ্যাট বা ফোনের তথ্য আমার কাছে জমা হয় না। অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই।</p>
-        <p>চ্যাট, স্মৃতি আর সেটিং থাকে আপনার ফোনেই। শুধু যখন Shadow-কে প্রশ্ন করেন, তখন সেই লেখা (বা ছবি, ভয়েস) আপনার বাছা AI সেবায়, সাধারণত Google Gemini-তে, যায় উত্তর আনার জন্য। কোন অনুমতি কেন লাগে, সবটা <a href="privacy.html">গোপনীয়তা নীতিতে</a> লেখা আছে।</p>
+      <div class="info card" id="privacy">
+        <svg class="i big"><use href="#i-shield"/></svg>
+        <div><h3>আপনার তথ্য কোথায় যায়</h3><p>আমাদের কোনো সার্ভার নেই, তাই আপনার চ্যাট বা ফোনের তথ্য আমার কাছে জমা হয় না। অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই। চ্যাট, স্মৃতি আর সেটিং থাকে আপনার ফোনেই। শুধু যখন Shadow-কে প্রশ্ন করেন, তখন সেই লেখা (বা ছবি, ভয়েস) আপনার বাছা AI সেবায়, সাধারণত Google Gemini-তে, যায় উত্তর আনার জন্য।</p><a class="link" href="privacy.html">গোপনীয়তা নীতি →</a></div>
       </div>
-    </section>
-
-    <section id="faq">
-      <h2>প্রশ্নোত্তর</h2>
-      <details><summary>অ্যাপটা কি বিনামূল্যে?</summary><p>হ্যাঁ, ডাউনলোড ও ব্যবহার বিনামূল্যে। শুধু আপনার নিজের Gemini key লাগে।</p></details>
-      <details><summary>ইনস্টলের সময় Play Protect সতর্কবার্তা দেখাচ্ছে কেন?</summary><p>অ্যাপটি Play Store-এর বাইরে থেকে আসছে বলে Google এমন বার্তা দেখায়। অ্যাপটি ফোনের স্ক্রিন পড়া আর বোতাম চাপার মতো ক্ষমতা চায়, যা সাবধানে দেওয়ার মতো। তাই শুধু এই সাইট থেকে নামান, আর কোন অনুমতি কেন লাগে তা গোপনীয়তা নীতিতে পড়ে নিন।</p></details>
-      <details><summary>এত অনুমতি কেন লাগে?</summary><p>প্রতিটা অনুমতি একটা নির্দিষ্ট কাজের জন্য, যেমন কল করতে ফোনের অনুমতি, ছবি দেখাতে ক্যামেরা। কোনোটা না দিলে শুধু ওই কাজটা বন্ধ থাকে, বাকি অ্যাপ চলে। পুরো তালিকা গোপনীয়তা নীতিতে আছে।</p></details>
-      <details><summary>iPhone-এ চলবে?</summary><p>না, এটা শুধু Android ফোনের জন্য।</p></details>
-      <details><summary>কোন ফোনে চলবে?</summary><p>Android 8.0 বা তার উপরের ফোনে। 3D অ্যাভাটারের জন্য মাঝারি মানের ফোন হলেই চলে, তবে প্রথমবার চালাতে ইন্টারনেট লাগে।</p></details>
-    </section>
-  </main>
-
-  <footer>
-    <div class="row glass">
-      <span>© 2026 Md Ridoy Hassan</span>
-      <span><a href="privacy.html">গোপনীয়তা নীতি</a></span>
-      <span>যোগাযোগ: <a href="mailto:mdridoyhassan390@gmail.com">mdridoyhassan390@gmail.com</a></span>
     </div>
-  </footer>
+
+    <div class="faqrow">
+      <section class="faq card" id="faq">
+        <h2><svg class="i"><use href="#i-help"/></svg>প্রশ্নোত্তর</h2>
+        <details><summary>অ্যাপটা কি বিনামূল্যে?</summary><p>হ্যাঁ, ডাউনলোড ও ব্যবহার বিনামূল্যে। শুধু আপনার নিজের Gemini key লাগে।</p></details>
+        <details><summary>ইনস্টলের সময় Play Protect সতর্কবার্তা দেখাচ্ছে কেন?</summary><p>অ্যাপটি Play Store-এর বাইরে থেকে আসছে বলে Google এমন বার্তা দেখায়। অ্যাপটি ফোনের স্ক্রিন পড়া আর বোতাম চাপার মতো ক্ষমতা চায়, যা সাবধানে দেওয়ার মতো। তাই শুধু এই সাইট থেকে নামান, আর কোন অনুমতি কেন লাগে তা গোপনীয়তা নীতিতে পড়ে নিন।</p></details>
+        <details><summary>এত অনুমতি কেন লাগে?</summary><p>প্রতিটা অনুমতি একটা নির্দিষ্ট কাজের জন্য, যেমন কল করতে ফোনের অনুমতি, ছবি দেখাতে ক্যামেরা। কোনোটা না দিলে শুধু ওই কাজটা বন্ধ থাকে, বাকি অ্যাপ চলে। পুরো তালিকা গোপনীয়তা নীতিতে আছে।</p></details>
+        <details><summary>iPhone-এ চলবে?</summary><p>না, এটা শুধু Android ফোনের জন্য।</p></details>
+        <details><summary>কোন ফোনে চলবে?</summary><p>Android 8.0 বা তার উপরের ফোনে। 3D অ্যাভাটারের জন্য মাঝারি মানের ফোন হলেই চলে, তবে প্রথমবার চালাতে ইন্টারনেট লাগে।</p></details>
+      </section>
+      <aside class="closing card">
+        <img class="logo" src="assets/logo.jpg" alt="" width="48" height="48">
+        <h3>SHADOW <b>AI</b></h3>
+        <p>আপনার AI সঙ্গী, সবসময় সাথে</p>
+        <div class="copy">© 2026 Md Ridoy Hassan | <a href="privacy.html">গোপনীয়তা নীতি</a><br><svg class="i" style="vertical-align:-2px"><use href="#i-mail"/></svg> যোগাযোগ: <a href="mailto:mdridoyhassan390@gmail.com">mdridoyhassan390@gmail.com</a></div>
+      </aside>
+    </div>
+  </main>
+  <footer></footer>
 </div>
 
 <script src="config.js"></script>
@@ -302,7 +362,7 @@ try {
 
   const loader = new GLTFLoader();
   loader.register((p) => new VRMLoaderPlugin(p));
-  loader.load('assets/shadow.vrm', (gltf) => {
+  loader.load('assets/shadow-3d.vrm', (gltf) => {
     vrm = gltf.userData.vrm;
     try { VRMUtils.removeUnnecessaryVertices(gltf.scene); } catch (e) {}
     try { VRMUtils.combineSkeletons(gltf.scene); } catch (e) {}
