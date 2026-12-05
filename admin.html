@@ -87,6 +87,10 @@ ul.list .meta{color:var(--muted);font-size:15px}
     <h1>অ্যাডমিন লগইন</h1>
     <div class="glass card" style="margin-top:14px">
       <p class="muted">আপনার Gmail ঠিকানা দিন। আমরা একটা লগইন লিংক পাঠাবো, লিংকে চাপলেই ঢুকে যাবেন। পাসওয়ার্ড লাগবে না।</p>
+      <div id="google-wrap" hidden>
+        <p style="margin:18px 0 0"><button class="btn" id="google-btn" type="button">Google দিয়ে ঢুকুন</button></p>
+        <p class="muted small" style="margin:14px 0 0">অথবা Gmail-এ লিংক পাঠিয়ে ঢুকুন:</p>
+      </div>
       <form id="login-form" novalidate>
         <label for="email">Gmail</label>
         <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com" required>
@@ -183,6 +187,13 @@ ul.list .meta{color:var(--muted);font-size:15px}
       .catch(function () { msg("login-msg", "ইন্টারনেট সংযোগ পাওয়া যায়নি।", "err"); })
       .then(function () { $("login-btn").disabled = false; });
   });
+  if (C.GOOGLE_LOGIN) {
+    $("google-wrap").hidden = false;
+    $("google-btn").addEventListener("click", function () {
+      sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { login_hint: C.ADMIN_EMAIL || "" } } })
+        .then(function (r) { if (r.error) msg("login-msg", "Google লগইন শুরু করা যায়নি। Supabase-এ Google চালু করা হয়েছে কি না দেখুন।", "err"); });
+    });
+  }
   $("signout").addEventListener("click", function () { sb.auth.signOut(); });
 
   function route(session) {

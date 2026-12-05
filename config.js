@@ -4,6 +4,9 @@ window.SHADOW_CONFIG = {
   SUPABASE_URL: "https://ymxhtyckdlwnmcggiozp.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable__MAS7N04ChZZSRYFDHfCbg_5y1pBMxC",
 
+  // Google দিয়ে লগইন বোতাম। Supabase-এ Google চালু করার পর true করুন
+  GOOGLE_LOGIN: false,
+
   // শুধু এই ইমেইল দিয়ে অ্যাডমিন প্যানেলে ঢোকা যাবে
   ADMIN_EMAIL: "mdridoyhassan390@gmail.com",
 
