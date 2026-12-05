@@ -1,0 +1,53 @@
+Shadow AI অ্যাডমিন প্যানেল: সেটআপ (একবারই করতে হবে, সব ফ্রি)
+
+কী হবে: আপনি admin.html খুলে Gmail দিয়ে ঢুকবেন, নতুন APK আপলোড দেবেন,
+আর সাইটের ডাউনলোড বোতাম নিজে থেকে নতুন সংস্করণে চলে যাবে।
+GitHub-এ আর ফাইল বদলাতে হবে না।
+
+ধাপ ১: Supabase প্রজেক্ট বানান
+  1. supabase.com খুলে "Start your project" চাপুন, GitHub দিয়ে সাইন ইন করুন।
+  2. New project চাপুন। নাম দিন shadow-ai। Database password একটা দিন (কোথাও লিখে রাখুন)।
+     Region বাছুন Singapore। Free plan রাখুন। Create new project চাপুন, ২-৩ মিনিট অপেক্ষা করুন।
+
+ধাপ ২: ডাটাবেস সেটআপ
+  1. বাঁদিকের মেনু থেকে SQL Editor খুলুন, New query চাপুন।
+  2. supabase_setup.sql ফাইলের পুরোটা কপি করে পেস্ট করুন, Run চাপুন।
+  3. "Success. No rows returned" দেখালে ঠিক আছে।
+
+ধাপ ৩: লগইন লিংকের ঠিকানা ঠিক করুন (এটা না করলে লিংক ভুল জায়গায় যাবে)
+  1. Authentication > URL Configuration খুলুন।
+  2. Site URL ঘরে লিখুন:
+       https://mdridoyhassan208-crypto.github.io/Shadow-AI/
+  3. Redirect URLs-এ Add URL চেপে লিখুন:
+       https://mdridoyhassan208-crypto.github.io/Shadow-AI/admin.html
+  4. Save চাপুন।
+
+ধাপ ৪: config.js-এ দুটো ঘর ভরুন
+  1. Project Settings > API (বা API Keys) খুলুন।
+  2. Project URL কপি করুন। config.js-এর SUPABASE_URL-এর "" এর ভেতরে বসান।
+  3. anon public key (বা publishable key) কপি করুন। SUPABASE_ANON_KEY-এর "" এর ভেতরে বসান।
+     এই key সবার দেখার জন্যই বানানো, গোপন নয়। কিন্তু service_role key কখনো বসাবেন না।
+
+ধাপ ৫: GitHub-এ ফাইল আপলোড
+  রিপোর মূল পাতায় Add file > Upload files দিয়ে এই ৪টা ফাইল দিন:
+    index.html, privacy.html, admin.html, config.js
+  (shadow.vrm আগেই আছে, আবার দিতে হবে না। supabase_setup.sql আর SETUP.txt রিপোতে দেওয়ার দরকার নেই।)
+  Commit changes চাপুন, ১-২ মিনিট পর সাইট নতুন হবে।
+
+ধাপ ৬: প্রথমবার ঢোকা
+  1. খুলুন: https://mdridoyhassan208-crypto.github.io/Shadow-AI/admin.html
+  2. Gmail ঘরে আপনার ইমেইল রেখে "লগইন লিংক পাঠান" চাপুন।
+  3. Gmail-এ (না পেলে Spam-এ) আসা লিংকে চাপুন। প্যানেল খুলে যাবে।
+  4. সংস্করণ নম্বর (যেমন 0.90) দিন, APK বাছুন, "আপলোড করে প্রকাশ করুন" চাপুন।
+  5. শেষ হলে মূল সাইট রিফ্রেশ করে দেখুন সংস্করণ বদলেছে।
+
+জেনে রাখুন:
+  - Supabase ফ্রি প্ল্যানে ৭ দিন কোনো কাজ না হলে প্রজেক্ট থেমে যেতে পারে। তখন সাইটের বোতাম
+    config.js-এর FALLBACK_APK লিংকে (পুরনো সংস্করণে) যাবে। অ্যাডমিন প্যানেলে ঢুকতে
+    না পারলে supabase.com-এ গিয়ে প্রজেক্ট Restore করুন।
+  - ফ্রি প্ল্যানে প্রতি ফাইল সর্বোচ্চ ৫০ MB, মোট স্টোরেজ ১ GB। ১৭ MB-এর APK ঠিকঠাক চলবে।
+    পুরনো সংস্করণ মুছলে জায়গা ফিরে আসবে।
+  - লগইন লিংক ঘণ্টায় অল্প কয়েকবার পাঠানো যায় (ফ্রি সীমা)। না এলে কয়েক মিনিট অপেক্ষা করুন।
+  - অ্যাডমিন ইমেইল বদলাতে হলে config.js আর supabase_setup.sql দুই জায়গাতেই বদলাতে হবে।
+  - অ্যাডমিন পাতার লিংক সাইটের কোথাও নেই, ঠিকানাটা শুধু আপনি জানেন। তবে আসল সুরক্ষা
+    ডাটাবেসের নিয়মে: অন্য কেউ ঢুকলেও আপলোড বা মোছা যাবে না।

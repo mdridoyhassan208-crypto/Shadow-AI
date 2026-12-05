@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন | Shadow AI</title>
+<meta name="theme-color" content="#0A0C1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500..800&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0C1E;--text:#ECEEFF;--muted:#A8ADD2;--violet:#9A8CFF;--violet-soft:#C2BAFF;--rose:#FF9FCB;
+--ok:#8FE3B5;--err:#FF9AA8;--glass:rgba(255,255,255,.06);--glass-strong:rgba(255,255,255,.10);
+--edge:rgba(255,255,255,.16);--edge-soft:rgba(255,255,255,.09);
+--display:"Anek Bangla","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;--body:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.8;overflow-x:hidden;position:relative;min-height:100vh}
+.glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.glow i:nth-child(1){width:520px;height:520px;right:-140px;top:-100px;background:#6F5CFF}
+.glow i:nth-child(2){width:420px;height:420px;left:-160px;top:520px;background:#3A4DE0;opacity:.35}
+.glow i:nth-child(3){width:380px;height:380px;right:-100px;top:900px;background:#FF7FBC;opacity:.2}
+a{color:var(--violet-soft)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 72px}
+.glass{background:var(--glass);border:1px solid var(--edge-soft);border-top-color:var(--edge);
+-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -30px rgba(0,0,0,.6)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,34,70,.92)}}
+header.bar{margin-top:12px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 22px;border-radius:999px;position:sticky;top:12px;z-index:5}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;color:var(--text);text-decoration:none}
+.tag{font-size:14px;color:var(--muted);padding:2px 12px;border-radius:999px;border:1px solid var(--edge-soft)}
+.spacer{flex:1}
+.card{border-radius:26px;padding:26px 28px;margin-top:22px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.35;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,38px);margin-top:36px}
+h2{font-size:24px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+label{display:block;font-weight:600;margin:16px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:15px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:14px;padding:12px 16px}
+input::placeholder,textarea::placeholder{color:rgba(168,173,210,.6)}
+textarea{min-height:92px;resize:vertical}
+.file{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.pick{display:inline-block;cursor:pointer;padding:11px 20px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-strong);font-weight:600}
+.file input:focus-visible + .pick{outline:3px solid var(--violet);outline-offset:3px}
+.btn{font:inherit;font-weight:600;font-size:17px;padding:13px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;background:var(--text);color:var(--ink);box-shadow:0 12px 36px -10px rgba(154,140,255,.7),inset 0 1px 0 #fff}
+.btn:hover{background:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:var(--glass);color:var(--text);border-color:var(--edge);box-shadow:none;padding:8px 18px;font-size:15px}
+.btn.ghost:hover{background:var(--glass-strong)}
+.btn.danger{background:transparent;color:var(--err);border:1px solid rgba(255,154,168,.4);box-shadow:none;padding:6px 16px;font-size:15px}
+.btn.danger:hover{background:rgba(255,154,168,.1)}
+.bar-track{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:16px 0 6px}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--rose));transition:width .2s}
+.msg{margin:14px 0 0;padding:12px 16px;border-radius:14px;font-size:16px}
+.msg.ok{background:rgba(143,227,181,.12);color:var(--ok);border:1px solid rgba(143,227,181,.3)}
+.msg.err{background:rgba(255,154,168,.12);color:var(--err);border:1px solid rgba(255,154,168,.3)}
+.msg.info{background:rgba(154,140,255,.14);color:var(--violet-soft);border:1px solid rgba(154,140,255,.3)}
+ul.list{list-style:none;margin:14px 0 0;padding:0}
+ul.list li{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--edge-soft)}
+ul.list .v{font-family:var(--display);font-weight:600;font-size:20px}
+ul.list .meta{color:var(--muted);font-size:15px}
+.live{font-size:13px;padding:1px 10px;border-radius:999px;background:rgba(143,227,181,.14);color:var(--ok);border:1px solid rgba(143,227,181,.3);margin-left:8px;font-family:var(--body);font-weight:500;vertical-align:middle}
+.small{font-size:15px}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header class="bar glass">
+    <a class="brand" href="./">Shadow AI</a><span class="tag">অ্যাডমিন</span>
+    <span class="spacer"></span>
+    <button class="btn ghost" id="signout" type="button" hidden>লগআউট</button>
+  </header>
+
+  <section id="v-notset" hidden class="glass card">
+    <h2>অ্যাডমিন পাতা এখনো চালু হয়নি</h2>
+    <p class="muted" id="notset-text">config.js ফাইলে Supabase-এর URL আর key বসাতে হবে। ধাপগুলো SETUP ফাইলে লেখা আছে।</p>
+  </section>
+
+  <section id="v-login" hidden>
+    <h1>অ্যাডমিন লগইন</h1>
+    <div class="glass card" style="margin-top:14px">
+      <p class="muted">আপনার Gmail ঠিকানা দিন। আমরা একটা লগইন লিংক পাঠাবো, লিংকে চাপলেই ঢুকে যাবেন। পাসওয়ার্ড লাগবে না।</p>
+      <form id="login-form" novalidate>
+        <label for="email">Gmail</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com" required>
+        <p style="margin-top:18px"><button class="btn" id="login-btn" type="submit">লগইন লিংক পাঠান</button></p>
+      </form>
+      <div id="login-msg" class="msg" hidden></div>
+    </div>
+  </section>
+
+  <section id="v-denied" hidden class="glass card">
+    <h2>এই অ্যাকাউন্টে অনুমতি নেই</h2>
+    <p class="muted"><span id="who"></span> দিয়ে ঢুকেছেন। শুধু অ্যাডমিনের ইমেইল দিয়ে এই পাতা চলে। লগআউট করে সঠিক ইমেইলে আবার চেষ্টা করুন।</p>
+  </section>
+
+  <section id="v-admin" hidden>
+    <h1>নতুন সংস্করণ আপলোড</h1>
+    <p class="muted small" style="margin-bottom:0">ঢুকেছেন: <span id="me"></span></p>
+
+    <div class="glass card" style="margin-top:14px">
+      <form id="up-form" novalidate>
+        <label for="version">সংস্করণ নম্বর <span class="hint">(যেমন 0.90)</span></label>
+        <input type="text" id="version" inputmode="decimal" placeholder="0.90" autocomplete="off" required>
+
+        <label for="notes">এই সংস্করণে কী নতুন <span class="hint">(ঐচ্ছিক)</span></label>
+        <textarea id="notes" placeholder="যেমন: কণ্ঠস্বর দ্রুত হয়েছে, টিভি রিমোট ঠিক করা হয়েছে"></textarea>
+
+        <label for="apk">APK ফাইল <span class="hint">(সর্বোচ্চ ৫০ MB)</span></label>
+        <div class="file">
+          <input type="file" id="apk" accept=".apk,application/vnd.android.package-archive">
+          <label for="apk" class="pick" style="margin:0">ফাইল বাছুন</label>
+          <span id="fname" class="muted small">কোনো ফাইল বাছা হয়নি</span>
+        </div>
+
+        <div id="prog" hidden>
+          <div class="bar-track"><div class="bar-fill" id="fill"></div></div>
+          <p class="muted small" id="ptext" style="margin:0"></p>
+        </div>
+
+        <p style="margin-top:20px"><button class="btn" id="up-btn" type="submit">আপলোড করে প্রকাশ করুন</button></p>
+      </form>
+      <div id="up-msg" class="msg" hidden></div>
+    </div>
+
+    <div class="glass card">
+      <h2>প্রকাশিত সংস্করণ</h2>
+      <p class="muted small" style="margin:0">সবচেয়ে নতুনটাই সাইটের ডাউনলোড বোতামে যায়।</p>
+      <ul class="list" id="list"></ul>
+      <p class="muted small" id="empty" hidden style="margin-top:14px">এখনো কোনো সংস্করণ আপলোড হয়নি।</p>
+    </div>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var C = window.SHADOW_CONFIG || {};
+  var ADMIN = (C.ADMIN_EMAIL || "").toLowerCase();
+  var BUCKET = "apk", MAX = 50 * 1024 * 1024;
+  var $ = function (id) { return document.getElementById(id); };
+  var views = ["v-notset", "v-login", "v-denied", "v-admin"];
+  function show(id) {
+    views.forEach(function (v) { $(v).hidden = (v !== id); });
+    $("signout").hidden = (id === "v-login" || id === "v-notset");
+  }
+  function msg(id, text, kind) { var el = $(id); el.textContent = text; el.className = "msg " + kind; el.hidden = false; }
+  function mb(n) { return n ? (n / 1048576).toFixed(1) + " MB" : ""; }
+  function fmtDate(s) { try { return new Date(s).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" }); } catch (e) { return s; } }
+
+  if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) { show("v-notset"); return; }
+  if (!window.supabase) {
+    $("notset-text").textContent = "পাতার দরকারি লাইব্রেরি লোড হয়নি। ইন্টারনেট দেখে পাতা রিফ্রেশ করুন।";
+    show("v-notset"); return;
+  }
+  var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+
+  /* ---------- login ---------- */
+  $("email").value = C.ADMIN_EMAIL || "";
+  $("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("email").value.trim().toLowerCase();
+    if (email !== ADMIN) { msg("login-msg", "শুধু অ্যাডমিনের Gmail দিয়ে ঢোকা যায়। ঠিকানাটা আবার দেখুন।", "err"); return; }
+    $("login-btn").disabled = true;
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } })
+      .then(function (r) {
+        if (r.error) {
+          msg("login-msg", r.error.status === 429
+            ? "অল্প সময়ে অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট পর আবার চাপুন।"
+            : "লিংক পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "err");
+        } else {
+          msg("login-msg", "লিংক পাঠানো হয়েছে। " + email + " ইনবক্সে (না পেলে স্প্যামে) দেখুন, তারপর লিংকে চাপুন।", "ok");
+        }
+      })
+      .catch(function () { msg("login-msg", "ইন্টারনেট সংযোগ পাওয়া যায়নি।", "err"); })
+      .then(function () { $("login-btn").disabled = false; });
+  });
+  $("signout").addEventListener("click", function () { sb.auth.signOut(); });
+
+  function route(session) {
+    if (!session || !session.user) { show("v-login"); return; }
+    var em = (session.user.email || "").toLowerCase();
+    if (em !== ADMIN) { $("who").textContent = em; show("v-denied"); return; }
+    $("me").textContent = em; show("v-admin"); loadList();
+  }
+  sb.auth.getSession().then(function (r) { route(r.data.session); });
+  sb.auth.onAuthStateChange(function (ev, s) { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") route(s); });
+
+  /* ---------- list ---------- */
+  function loadList() {
+    sb.from("releases").select("id,version,notes,path,size_bytes,created_at").order("created_at", { ascending: false })
+      .then(function (r) {
+        var ul = $("list"); ul.innerHTML = "";
+        if (r.error) { msg("up-msg", "তালিকা আনা যায়নি। সেটআপের SQL চালানো হয়েছে কি না দেখুন।", "err"); return; }
+        $("empty").hidden = r.data.length > 0;
+        r.data.forEach(function (row, i) {
+          var li = document.createElement("li");
+          var left = document.createElement("div");
+          var v = document.createElement("div"); v.className = "v"; v.textContent = row.version;
+          if (i === 0) { var s = document.createElement("span"); s.className = "live"; s.textContent = "সাইটে চালু"; v.appendChild(s); }
+          var meta = document.createElement("div"); meta.className = "meta";
+          meta.textContent = [fmtDate(row.created_at), mb(row.size_bytes)].filter(Boolean).join("। ");
+          left.appendChild(v); left.appendChild(meta);
+          if (row.notes) { var n = document.createElement("div"); n.className = "meta"; n.textContent = row.notes; left.appendChild(n); }
+          var del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "মুছুন";
+          del.addEventListener("click", function () { remove(row); });
+          li.appendChild(left); li.appendChild(del); ul.appendChild(li);
+        });
+      });
+  }
+  function remove(row) {
+    if (!confirm("সংস্করণ " + row.version + " মুছে ফেলবেন? সাইটে তখন আগের সংস্করণটা চালু হবে।")) return;
+    sb.storage.from(BUCKET).remove([row.path]).then(function (a) {
+      if (a.error) { msg("up-msg", "ফাইল মোছা যায়নি।", "err"); return; }
+      return sb.from("releases").delete().eq("id", row.id).then(function (b) {
+        if (b.error) msg("up-msg", "তালিকা থেকে মোছা যায়নি।", "err");
+        else msg("up-msg", "সংস্করণ " + row.version + " মোছা হয়েছে।", "info");
+        loadList();
+      });
+    });
+  }
+
+  /* ---------- upload ---------- */
+  $("apk").addEventListener("change", function () {
+    var f = this.files[0];
+    $("fname").textContent = f ? f.name + " (" + mb(f.size) + ")" : "কোনো ফাইল বাছা হয়নি";
+  });
+
+  function putFile(path, file, token, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open("POST", C.SUPABASE_URL + "/storage/v1/object/" + BUCKET + "/" + path.split("/").map(encodeURIComponent).join("/"));
+      x.setRequestHeader("apikey", C.SUPABASE_ANON_KEY);
+      x.setRequestHeader("Authorization", "Bearer " + token);
+      x.setRequestHeader("x-upsert", "false");
+      x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onload = function () {
+        if (x.status >= 200 && x.status < 300) { resolve(); return; }
+        var body = {}; try { body = JSON.parse(x.responseText); } catch (_) {}
+        reject({ status: x.status, body: body });
+      };
+      x.onerror = function () { reject({ status: 0 }); };
+      var fd = new FormData();
+      fd.append("cacheControl", "3600");
+      fd.append("", file.slice(0, file.size, "application/vnd.android.package-archive"), file.name);
+      x.send(fd);
+    });
+  }
+  function why(err) {
+    var t = JSON.stringify(err.body || {}).toLowerCase();
+    if (err.status === 0) return "ইন্টারনেট সংযোগ কেটে গেছে। আবার চেষ্টা করুন।";
+    if (err.status === 409 || t.indexOf("duplicate") > -1 || t.indexOf("already exists") > -1) return "এই সংস্করণ নম্বরে ফাইল আগেই আছে। নতুন নম্বর দিন, বা তালিকা থেকে পুরনোটা মুছুন।";
+    if (err.status === 413 || t.indexOf("too large") > -1 || t.indexOf("exceeded") > -1) return "ফাইলটা অনুমোদিত সাইজের চেয়ে বড়।";
+    if (err.status === 401 || err.status === 403 || t.indexOf("row-level") > -1 || t.indexOf("unauthorized") > -1) return "আপলোডের অনুমতি মেলেনি। লগআউট করে আবার ঢুকুন, আর SQL সেটআপ চালানো হয়েছে কি না দেখুন।";
+    return "আপলোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+  }
+
+  $("up-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("up-msg").hidden = true;
+    var version = $("version").value.trim(), notes = $("notes").value.trim(), file = $("apk").files[0];
+    if (!/^\d+\.\d+(\.\d+)?$/.test(version)) { msg("up-msg", "সংস্করণ নম্বর এভাবে লিখুন: 0.90 বা 1.2.0", "err"); return; }
+    if (!file) { msg("up-msg", "আগে APK ফাইল বাছুন।", "err"); return; }
+    if (!/\.apk$/i.test(file.name)) { msg("up-msg", "ফাইলটা .apk হতে হবে।", "err"); return; }
+    if (file.size > MAX) { msg("up-msg", "ফাইল ৫০ MB-এর বেশি। এর চেয়ে ছোট APK লাগবে।", "err"); return; }
+
+    var path = version + "/ShadowAI-" + version + ".apk";
+    var url = C.SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + path + "?download=ShadowAI-" + version + ".apk";
+    $("up-btn").disabled = true; $("prog").hidden = false; $("fill").style.width = "0%"; $("ptext").textContent = "আপলোড শুরু হচ্ছে…";
+
+    sb.auth.getSession().then(function (r) {
+      if (!r.data.session) throw { status: 401 };
+      return putFile(path, file, r.data.session.access_token, function (p) {
+        $("fill").style.width = Math.round(p * 100) + "%";
+        $("ptext").textContent = "আপলোড হচ্ছে… " + Math.round(p * 100) + "%। পাতা বন্ধ করবেন না।";
+      });
+    }).then(function () {
+      $("ptext").textContent = "সংস্করণ তালিকায় যোগ হচ্ছে…";
+      return sb.from("releases").insert({ version: version, notes: notes || null, path: path, apk_url: url, size_bytes: file.size });
+    }).then(function (r) {
+      if (r.error) {
+        sb.storage.from(BUCKET).remove([path]);
+        throw { status: r.error.code === "23505" ? 409 : 500, body: { error: "duplicate" } };
+      }
+      $("fill").style.width = "100%";
+      $("ptext").textContent = "";
+      msg("up-msg", "প্রকাশ হয়েছে। সাইটের ডাউনলোড বোতামে এখন সংস্করণ " + version + " যাচ্ছে।", "ok");
+      $("up-form").reset(); $("fname").textContent = "কোনো ফাইল বাছা হয়নি";
+      loadList();
+    }).catch(function (err) {
+      $("fill").style.width = "0%"; $("ptext").textContent = "";
+      msg("up-msg", why(err || {}), "err");
+    }).then(function () { $("up-btn").disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
