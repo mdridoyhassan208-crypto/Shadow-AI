@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>আমার প্রোফাইল | Shadow AI</title>
+<meta name="theme-color" content="#050817">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500..800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050817;--text:#EAF3FF;--muted:#A7B9EE;--cyan:#2EE6FF;--blue:#3A7BFF;--violet:#9A4DFF;
+--display:"Anek Bangla","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;--body:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.8;overflow-x:hidden;position:relative;min-height:100vh}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:10px}
+.glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(100px)}
+.glow i:nth-child(1){width:560px;height:560px;right:-180px;top:-120px;background:#2B5BFF;opacity:.5}
+.glow i:nth-child(2){width:480px;height:480px;left:-200px;top:380px;background:#7B2BFF;opacity:.36}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 72px}
+.neon{position:relative;border-radius:22px;border:1px solid rgba(80,140,255,.28);background:linear-gradient(180deg,rgba(40,80,220,.20),rgba(16,20,84,.40));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 36px rgba(60,100,255,.16),0 0 28px rgba(50,110,255,.28)}
+.neon::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(46,230,255,.85),rgba(154,77,255,.18) 45%,rgba(46,230,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+header.bar{position:sticky;top:12px;z-index:30;margin-top:12px;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 20px;border-radius:999px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;color:var(--text);text-decoration:none;white-space:nowrap;text-shadow:0 0 18px rgba(46,230,255,.45)}
+.sp{flex:1}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:700;font-size:17px;padding:11px 22px;border-radius:14px;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn.primary{color:#04122E;background:linear-gradient(180deg,#6CF3FF,#1FB9F2);box-shadow:0 0 22px rgba(46,230,255,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost{color:var(--text);background:rgba(20,40,140,.35);border-color:rgba(46,230,255,.55)}
+.btn.ghost:hover{background:rgba(46,230,255,.14)}
+.btn.danger{color:#FF9AA8;background:transparent;border-color:rgba(255,154,168,.5)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,42px);line-height:1.3;margin:34px 0 6px;text-shadow:0 0 26px rgba(80,140,255,.4)}
+h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0 0 10px;color:var(--cyan)}
+.card{padding:26px 28px;margin-top:20px}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.av{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;font-weight:700;font-size:28px;color:#04122E;background:linear-gradient(135deg,var(--cyan),var(--violet));border:2px solid var(--cyan);box-shadow:0 0 18px rgba(46,230,255,.5)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+label{display:block;font-weight:600;margin:16px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:15px}
+input.field,textarea.field{width:100%;font:inherit;color:var(--text);background:rgba(10,18,80,.55);border:1px solid rgba(80,140,255,.5);border-radius:14px;padding:12px 16px}
+input.field[readonly]{opacity:.7}
+textarea.field{min-height:100px;resize:vertical}
+.count{text-align:right;color:var(--muted);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.muted{color:var(--muted)}
+.stars{color:#FFD166;letter-spacing:3px;font-size:22px;text-shadow:0 0 12px rgba(255,209,102,.6)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;max-width:min(92vw,460px);padding:12px 20px;border-radius:16px;font-size:16px;line-height:1.6;background:rgba(10,18,70,.95);border:1px solid rgba(80,140,255,.5);box-shadow:0 0 28px rgba(50,110,255,.45);transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(120,255,190,.6)}
+#toast.err{border-color:rgba(255,130,150,.7)}
+@media (max-width:560px){.card{padding:22px 20px}.who{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+  <header class="bar neon">
+    <a class="logo" href="./">SHADOW AI</a><span class="sp"></span>
+    <a class="btn ghost" href="./">সাইটে ফিরুন</a>
+  </header>
+
+  <section id="v-off" hidden class="neon card"><h2>লগইন সেবা চালু নেই</h2><p class="muted">এই মুহূর্তে লগইন সেবা পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।</p></section>
+
+  <section id="v-login" hidden>
+    <h1>আমার প্রোফাইল</h1>
+    <div class="neon card">
+      <p class="muted">প্রোফাইল দেখতে ও বদলাতে Google দিয়ে লগইন করুন।</p>
+      <p><button class="btn primary" id="login" type="button">Google দিয়ে লগইন</button></p>
+    </div>
+  </section>
+
+  <section id="v-me" hidden>
+    <h1>আমার প্রোফাইল</h1>
+    <div class="neon card">
+      <div class="who"><span id="avatar"></span><div><strong id="title" style="font-size:20px"></strong><div class="muted" id="since" style="font-size:15px"></div></div></div>
+      <form id="form" novalidate>
+        <label for="name">নাম <span class="hint">(সাইটে মতামতের সাথে এই নাম দেখাবে)</span></label>
+        <input class="field" id="name" maxlength="60" autocomplete="name">
+        <label for="email">ইমেইল <span class="hint">(Google থেকে আসে, বদলানো যায় না)</span></label>
+        <input class="field" id="email" readonly>
+        <label for="bio">ছোট পরিচয় <span class="hint">(ঐচ্ছিক। শুধু আপনি আর অ্যাডমিন দেখতে পান)</span></label>
+        <textarea class="field" id="bio" maxlength="200"></textarea>
+        <div class="count"><span id="bn">0</span>/200</div>
+        <div class="row"><button class="btn primary" id="save" type="submit">সংরক্ষণ করুন</button><button class="btn ghost" id="out" type="button">লগআউট</button></div>
+      </form>
+    </div>
+
+    <div class="neon card" id="rev-card" hidden>
+      <h2>আমার মতামত</h2>
+      <div class="stars" id="my-stars" aria-hidden="true"></div>
+      <p id="my-body" class="muted" style="overflow-wrap:anywhere"></p>
+      <div class="row" style="margin-top:8px"><a class="btn ghost" href="./#reviews">বদলাতে সাইটে যান</a><button class="btn danger" id="del-rev" type="button">মতামত মুছুন</button></div>
+    </div>
+
+    <p class="muted" style="margin-top:22px;font-size:15px">অ্যাকাউন্ট ও সব তথ্য মুছতে চাইলে <a href="mailto:mdridoyhassan390@gmail.com">mdridoyhassan390@gmail.com</a>-এ ইমেইল করুন। কী রাখা হয়, তা <a href="privacy.html">গোপনীয়তা নীতিতে</a> লেখা আছে।</p>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = window.Shadow, $ = function (id) { return document.getElementById(id); };
+  var views = ["v-off", "v-login", "v-me"];
+  function show(id) { views.forEach(function (v) { $(v).hidden = v !== id; }); }
+  if (!S || !S.sb) { show("v-off"); return; }
+  var sb = S.sb, uid = null;
+
+  $("login").addEventListener("click", S.googleLogin);
+  $("out").addEventListener("click", function () { sb.auth.signOut().then(function () { location.href = "./"; }); });
+  $("bio").addEventListener("input", function () { $("bn").textContent = this.value.length; });
+
+  function loadMe(session) {
+    uid = session.user.id;
+    var md = session.user.user_metadata || {};
+    show("v-me");
+    sb.from("profiles").select("full_name,bio,email,avatar_url,created_at").eq("id", uid).maybeSingle().then(function (r) {
+      var p = (r && r.data) || {};
+      var name = p.full_name || md.full_name || md.name || "";
+      $("name").value = name; $("email").value = p.email || session.user.email || "";
+      $("bio").value = p.bio || ""; $("bn").textContent = ($("bio").value || "").length;
+      $("title").textContent = name || session.user.email;
+      $("since").textContent = p.created_at ? "সদস্য হয়েছেন: " + new Date(p.created_at).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" }) : "";
+      $("avatar").textContent = ""; $("avatar").appendChild(S.avatarNode(p.avatar_url || md.avatar_url || md.picture, name, "av"));
+    });
+    loadReview();
+  }
+  function loadReview() {
+    sb.from("reviews").select("rating,body").eq("user_id", uid).maybeSingle().then(function (r) {
+      var d = r && r.data; $("rev-card").hidden = !d;
+      if (d) { $("my-stars").textContent = S.starText(d.rating); $("my-body").textContent = d.body || ""; }
+    });
+  }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("name").value.trim().slice(0, 60), bio = $("bio").value.trim().slice(0, 200);
+    if (!name) { S.toast("নাম খালি রাখা যায় না।", "err"); return; }
+    $("save").disabled = true;
+    sb.from("profiles").update({ full_name: name, bio: bio || null }).eq("id", uid).then(function (r) {
+      $("save").disabled = false;
+      if (r && r.error) S.toast("সংরক্ষণ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।", "err");
+      else { $("title").textContent = name; S.toast("প্রোফাইল সংরক্ষণ হয়েছে।", "ok"); }
+    }, function () { $("save").disabled = false; S.toast("ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", "err"); });
+  });
+  $("del-rev").addEventListener("click", function () {
+    if (!confirm("আপনার মতামত মুছে ফেলবেন?")) return;
+    sb.from("reviews").delete().eq("user_id", uid).then(function (r) {
+      if (r && r.error) S.toast("মোছা যায়নি।", "err"); else { S.toast("মতামত মোছা হয়েছে।", "ok"); loadReview(); }
+    });
+  });
+
+  S.onSession(function (s) { if (s) loadMe(s); else show("v-login"); });
+})();
+</script>
+</body>
+</html>

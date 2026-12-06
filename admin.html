@@ -67,6 +67,18 @@ ul.list .v{font-family:var(--display);font-weight:600;font-size:20px}
 ul.list .meta{color:var(--muted);font-size:15px}
 .live{font-size:13px;padding:1px 10px;border-radius:999px;background:rgba(143,227,181,.14);color:var(--ok);border:1px solid rgba(143,227,181,.3);margin-left:8px;font-family:var(--body);font-weight:500;vertical-align:middle}
 .small{font-size:15px}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;padding:9px 22px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--text);cursor:pointer}
+.tab.on{background:var(--violet-soft);color:var(--ink);border-color:var(--violet-soft)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.stat{padding:12px 10px;border-radius:18px;text-align:center;line-height:1.5}
+.stat b{display:block;font-family:var(--display);font-size:26px;color:var(--violet-soft)}
+.av{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;font-weight:700;color:#04122E;background:linear-gradient(135deg,var(--violet-soft),var(--rose));border:2px solid var(--violet-soft)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+ul.list .who{display:flex;gap:12px;align-items:center;min-width:0}
+ul.list .who>div{min-width:0;overflow-wrap:anywhere}
+.stars{color:#FFD166;letter-spacing:2px}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -106,10 +118,18 @@ ul.list .meta{color:var(--muted);font-size:15px}
   </section>
 
   <section id="v-admin" hidden>
-    <h1>নতুন সংস্করণ আপলোড</h1>
+    <h1>অ্যাডমিন প্যানেল</h1>
     <p class="muted small" style="margin-bottom:0">ঢুকেছেন: <span id="me"></span></p>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="group" aria-label="বিভাগ">
+      <button class="tab on" type="button" data-p="p-rel">সংস্করণ</button>
+      <button class="tab" type="button" data-p="p-mem">সদস্য</button>
+      <button class="tab" type="button" data-p="p-rev">মতামত</button>
+    </div>
 
+    <div id="p-rel">
     <div class="glass card" style="margin-top:14px">
+      <h2>নতুন সংস্করণ আপলোড</h2>
       <form id="up-form" novalidate>
         <label for="version">সংস্করণ নম্বর <span class="hint">(যেমন 0.90)</span></label>
         <input type="text" id="version" inputmode="decimal" placeholder="0.90" autocomplete="off" required>
@@ -139,6 +159,25 @@ ul.list .meta{color:var(--muted);font-size:15px}
       <p class="muted small" style="margin:0">সবচেয়ে নতুনটাই সাইটের ডাউনলোড বোতামে যায়।</p>
       <ul class="list" id="list"></ul>
       <p class="muted small" id="empty" hidden style="margin-top:14px">এখনো কোনো সংস্করণ আপলোড হয়নি।</p>
+    </div>
+    </div>
+
+    <div id="p-mem" hidden>
+      <div class="glass card">
+        <h2>সদস্য তালিকা</h2>
+        <p class="muted small" style="margin:0">যাঁরা সাইটে Google দিয়ে লগইন করেছেন। সবচেয়ে নতুনরা উপরে।</p>
+        <ul class="list" id="mem-list"></ul>
+        <p class="muted small" id="mem-empty" hidden style="margin-top:14px">এখনো কেউ লগইন করেননি।</p>
+      </div>
+    </div>
+
+    <div id="p-rev" hidden>
+      <div class="glass card">
+        <h2>মতামত</h2>
+        <p class="muted small" style="margin:0">অনুপযুক্ত মতামত এখান থেকে মুছতে পারবেন।</p>
+        <ul class="list" id="rev-admin-list"></ul>
+        <p class="muted small" id="rev-admin-empty" hidden style="margin-top:14px">এখনো কোনো মতামত নেই।</p>
+      </div>
     </div>
   </section>
 </div>
@@ -200,13 +239,20 @@ ul.list .meta{color:var(--muted);font-size:15px}
     if (!session || !session.user) { show("v-login"); return; }
     var em = (session.user.email || "").toLowerCase();
     if (em !== ADMIN) { $("who").textContent = em; show("v-denied"); return; }
-    $("me").textContent = em; show("v-admin"); loadList();
+    $("me").textContent = em; show("v-admin"); loadList(); loadMembers(); loadAdminReviews();
   }
   sb.auth.getSession().then(function (r) { route(r.data.session); });
   sb.auth.onAuthStateChange(function (ev, s) { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") route(s); });
 
   /* ---------- list ---------- */
   function loadList() {
+    sb.from("downloads").select("version").limit(10000).then(function (d) {
+      var counts = {}, rows = (d && d.data) || [];
+      rows.forEach(function (x) { counts[x.version] = (counts[x.version] || 0) + 1; });
+      st.downloads = bn(rows.length); paintStats(); renderList(counts);
+    }, function () { renderList({}); });
+  }
+  function renderList(counts) {
     sb.from("releases").select("id,version,notes,path,size_bytes,created_at").order("created_at", { ascending: false })
       .then(function (r) {
         var ul = $("list"); ul.innerHTML = "";
@@ -218,7 +264,7 @@ ul.list .meta{color:var(--muted);font-size:15px}
           var v = document.createElement("div"); v.className = "v"; v.textContent = row.version;
           if (i === 0) { var s = document.createElement("span"); s.className = "live"; s.textContent = "সাইটে চালু"; v.appendChild(s); }
           var meta = document.createElement("div"); meta.className = "meta";
-          meta.textContent = [fmtDate(row.created_at), mb(row.size_bytes)].filter(Boolean).join("। ");
+          meta.textContent = [fmtDate(row.created_at), mb(row.size_bytes), bn(counts[row.version] || 0) + " বার ডাউনলোড"].filter(Boolean).join("। ");
           left.appendChild(v); left.appendChild(meta);
           if (row.notes) { var n = document.createElement("div"); n.className = "meta"; n.textContent = row.notes; left.appendChild(n); }
           var del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "মুছুন";
@@ -238,6 +284,82 @@ ul.list .meta{color:var(--muted);font-size:15px}
       });
     });
   }
+
+  /* ---------- stats, members, reviews ---------- */
+  var st = { members: "-", downloads: "-", reviews: "-", avg: "-" };
+  function bn(n, o) { try { return Number(n).toLocaleString("bn-BD", o); } catch (e) { return String(n); } }
+  function paintStats() {
+    var box = $("stats"); box.textContent = "";
+    [["সদস্য", st.members], ["মোট ডাউনলোড", st.downloads], ["মতামত", st.reviews], ["গড় রেটিং", st.avg]].forEach(function (x) {
+      var d = document.createElement("div"); d.className = "glass stat";
+      var b = document.createElement("b"); b.textContent = x[1];
+      var s = document.createElement("span"); s.className = "muted small"; s.textContent = x[0];
+      d.appendChild(b); d.appendChild(s); box.appendChild(d);
+    });
+  }
+  function avatar(url, name) {
+    var a = document.createElement("span"); a.className = "av";
+    if (url) { var im = document.createElement("img"); im.src = url; im.alt = ""; im.referrerPolicy = "no-referrer"; a.appendChild(im); }
+    else a.textContent = (name || "?").trim().charAt(0).toUpperCase();
+    return a;
+  }
+  function stars(n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆"; return s; }
+  function loadMembers() {
+    sb.from("profiles").select("id,email,full_name,avatar_url,bio,created_at").order("created_at", { ascending: false })
+      .then(function (r) {
+        var ul = $("mem-list"); ul.textContent = "";
+        if (!r || r.error) { msg("up-msg", "সদস্য তালিকা আনা যায়নি। নতুন SQL চালানো হয়েছে কি না দেখুন।", "err"); return; }
+        st.members = bn(r.data.length); paintStats(); $("mem-empty").hidden = r.data.length > 0;
+        r.data.forEach(function (p) {
+          var li = document.createElement("li"), who = document.createElement("div"); who.className = "who";
+          who.appendChild(avatar(p.avatar_url, p.full_name));
+          var t = document.createElement("div"), n = document.createElement("div"); n.className = "v"; n.style.fontSize = "18px"; n.textContent = p.full_name || "-";
+          var m = document.createElement("div"); m.className = "meta"; m.textContent = [p.email, fmtDate(p.created_at)].filter(Boolean).join("। ");
+          t.appendChild(n); t.appendChild(m);
+          if (p.bio) { var b = document.createElement("div"); b.className = "meta"; b.textContent = p.bio; t.appendChild(b); }
+          who.appendChild(t); li.appendChild(who); ul.appendChild(li);
+        });
+      });
+  }
+  function loadAdminReviews() {
+    sb.from("profiles").select("id,full_name,email,avatar_url").then(function (pr) {
+      var names = {}; ((pr && pr.data) || []).forEach(function (p) { names[p.id] = p; });
+      sb.from("reviews").select("id,user_id,rating,body,created_at").order("created_at", { ascending: false }).then(function (r) {
+        var ul = $("rev-admin-list"); ul.textContent = "";
+        if (!r || r.error) return;
+        var sum = r.data.reduce(function (a, x) { return a + x.rating; }, 0);
+        st.reviews = bn(r.data.length);
+        st.avg = r.data.length ? bn(sum / r.data.length, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "-";
+        paintStats();
+        $("rev-admin-empty").hidden = r.data.length > 0;
+        r.data.forEach(function (x) {
+          var p = names[x.user_id] || {}, li = document.createElement("li"), who = document.createElement("div"); who.className = "who";
+          who.appendChild(avatar(p.avatar_url, p.full_name));
+          var t = document.createElement("div"), n = document.createElement("div"); n.className = "v"; n.style.fontSize = "18px"; n.textContent = p.full_name || "-";
+          var s = document.createElement("div"); s.className = "stars"; s.textContent = stars(x.rating);
+          var m = document.createElement("div"); m.className = "meta"; m.textContent = [p.email, fmtDate(x.created_at)].filter(Boolean).join("। ");
+          t.appendChild(n); t.appendChild(s); t.appendChild(m);
+          if (x.body) { var b = document.createElement("div"); b.textContent = x.body; t.appendChild(b); }
+          who.appendChild(t);
+          var del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "মুছুন";
+          del.addEventListener("click", function () {
+            if (!confirm("এই মতামত মুছে ফেলবেন?")) return;
+            sb.from("reviews").delete().eq("id", x.id).then(function (d) {
+              if (d && d.error) msg("up-msg", "মতামত মোছা যায়নি।", "err"); else loadAdminReviews();
+            });
+          });
+          li.appendChild(who); li.appendChild(del); ul.appendChild(li);
+        });
+      });
+    });
+  }
+  paintStats();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
+    t.addEventListener("click", function () {
+      ["p-rel", "p-mem", "p-rev"].forEach(function (id) { $(id).hidden = id !== t.getAttribute("data-p"); });
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (o) { o.classList.toggle("on", o === t); });
+    });
+  });
 
   /* ---------- upload ---------- */
   $("apk").addEventListener("change", function () {
@@ -284,7 +406,6 @@ ul.list .meta{color:var(--muted);font-size:15px}
     if (file.size > MAX) { msg("up-msg", "ফাইল ৫০ MB-এর বেশি। এর চেয়ে ছোট APK লাগবে।", "err"); return; }
 
     var path = version + "/ShadowAI-" + version + ".apk";
-    var url = C.SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + path + "?download=ShadowAI-" + version + ".apk";
     $("up-btn").disabled = true; $("prog").hidden = false; $("fill").style.width = "0%"; $("ptext").textContent = "আপলোড শুরু হচ্ছে…";
 
     sb.auth.getSession().then(function (r) {
@@ -295,7 +416,7 @@ ul.list .meta{color:var(--muted);font-size:15px}
       });
     }).then(function () {
       $("ptext").textContent = "সংস্করণ তালিকায় যোগ হচ্ছে…";
-      return sb.from("releases").insert({ version: version, notes: notes || null, path: path, apk_url: url, size_bytes: file.size });
+      return sb.from("releases").insert({ version: version, notes: notes || null, path: path, size_bytes: file.size });
     }).then(function (r) {
       if (r.error) {
         sb.storage.from(BUCKET).remove([path]);
