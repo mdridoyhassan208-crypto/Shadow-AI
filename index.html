@@ -84,7 +84,7 @@ nav.links a:hover{background:rgba(46,230,255,.1);border-color:rgba(46,230,255,.4
 .verbar .sep{opacity:.5}
 
 /* avatar stage */
-.stage{position:relative;aspect-ratio:3/4;max-height:80vh;width:100%;margin:0 auto;isolation:isolate}
+.stage{position:relative;aspect-ratio:1/1;max-height:80vh;width:100%;margin:0 auto;isolation:isolate}
 .halo{position:absolute;left:50%;top:48%;width:min(116%,560px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
 .halo::before{content:"";position:absolute;inset:0;border-radius:50%;
   background:repeating-conic-gradient(rgba(46,230,255,.7) 0 .5deg,transparent .5deg 5deg);
@@ -94,6 +94,9 @@ nav.links a:hover{background:rgba(46,230,255,.1);border-color:rgba(46,230,255,.4
 .halo::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1.5px solid rgba(46,230,255,.5);
   background:radial-gradient(circle at 50% 42%,rgba(154,77,255,.42),rgba(58,123,255,.22) 55%,rgba(58,123,255,0) 72%);
   box-shadow:0 0 40px rgba(46,230,255,.35),inset 0 0 90px rgba(80,90,255,.35)}
+.hero-pic{height:auto;position:absolute;left:50%;top:48%;width:min(88%,470px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;z-index:1;box-shadow:0 0 50px rgba(46,230,255,.4),0 0 110px rgba(154,77,255,.35)}
+.logo .mark{overflow:hidden;padding:0}
+.logo .mark img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}
 .stage .note{position:absolute;left:0;right:0;bottom:10px;z-index:2;text-align:center;font-size:15px;color:var(--muted);margin:0}
@@ -267,7 +270,7 @@ textarea.field{min-height:92px;resize:vertical;margin-bottom:12px}
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg class="waves" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170.0 L20 177.5 L40 184.7 L60 191.1 L80 196.6 L100 200.9 L120 203.9 L140 205.6 L160 205.9 L180 205.2 L200 203.5 L220 201.1 L240 198.4 L260 195.7 L280 193.2 L300 191.3 L320 189.9 L340 189.3 L360 189.5 L380 190.4 L400 191.7 L420 193.4 L440 195.0 L460 196.4 L480 197.2 L500 197.2 L520 196.1 L540 193.9 L560 190.4 L580 185.7 L600 180.0 L620 173.4 L640 166.2 L660 158.9 L680 151.6 L700 144.8 L720 138.9 L740 134.0 L760 130.4 L780 128.2 L800 127.5 L820 128.1 L840 129.9 L860 132.7 L880 136.2 L900 140.0 L920 143.9 L940 147.6 L960 150.7 L980 153.2 L1000 154.9 L1020 155.8 L1040 155.9 L1060 155.5 L1080 154.7 L1100 153.8 L1120 153.1 L1140 152.9 L1160 153.3 L1180 154.8 L1200 157.2 L1220 160.8 L1240 165.5 L1260 171.1 L1280 177.4 L1300 184.2 L1320 191.1 L1340 197.7 L1360 203.8 L1380 208.9 L1400 212.9 L1420 215.4 L1440 216.6" fill="none" stroke="#2EE6FF" stroke-width="1" opacity="0.75"/><path d="M0 230.4 L20 234.1 L40 236.5 L60 237.3 L80 236.7 L100 234.8 L120 231.8 L140 227.9 L160 223.5 L180 218.9 L200 214.4 L220 210.3 L240 206.8 L260 204.1 L280 202.2 L300 201.2 L320 200.8 L340 201.1 L360 201.6 L380 202.2 L400 202.5 L420 202.3 L440 201.3 L460 199.4 L480 196.4 L500 192.5 L520 187.6 L540 181.9 L560 175.7 L580 169.3 L600 163.0 L620 157.1 L640 152.1 L660 148.1 L680 145.5 L700 144.3 L720 144.6 L740 146.4 L760 149.5 L780 153.7 L800 158.7 L820 164.3 L840 170.0 L860 175.5 L880 180.6 L900 185.0 L920 188.5 L940 191.1 L960 192.7 L980 193.5 L1000 193.7 L1020 193.4 L1040 193.0 L1060 192.7 L1080 192.8 L1100 193.6 L1120 195.2 L1140 197.7 L1160 201.1 L1180 205.3 L1200 210.2 L1220 215.6 L1240 221.0 L1260 226.3 L1280 231.1 L1300 235.0 L1320 237.8 L1340 239.3 L1360 239.3 L1380 237.8 L1400 234.8 L1420 230.6 L1440 225.3" fill="none" stroke="#3A7BFF" stroke-width="1.6" opacity="0.75"/><path d="M0 259.8 L20 256.7 L40 252.3 L60 247.0 L80 241.0 L100 234.8 L120 228.6 L140 222.7 L160 217.5 L180 213.2 L200 209.8 L220 207.5 L240 206.1 L260 205.5 L280 205.6 L300 206.0 L320 206.6 L340 206.9 L360 206.7 L380 205.9 L400 204.3 L420 201.9 L440 198.6 L460 194.6 L480 190.0 L500 185.2 L520 180.5 L540 176.1 L560 172.4 L580 169.7 L600 168.3 L620 168.2 L640 169.6 L660 172.5 L680 176.7 L700 182.1 L720 188.4 L740 195.2 L760 202.2 L780 209.1 L800 215.5 L820 221.1 L840 225.8 L860 229.3 L880 231.7 L900 233.1 L920 233.4 L940 233.1 L960 232.2 L980 231.2 L1000 230.3 L1020 229.7 L1040 229.7 L1060 230.4 L1080 231.9 L1100 234.1 L1120 237.1 L1140 240.5 L1160 244.1 L1180 247.7 L1200 250.9 L1220 253.4 L1240 254.9 L1260 255.3 L1280 254.2 L1300 251.8 L1320 248.0 L1340 242.9 L1360 236.8 L1380 229.9 L1400 222.5 L1420 215.1 L1440 207.9" fill="none" stroke="#9A4DFF" stroke-width="1" opacity="0.45"/><path d="M0 252.5 L20 245.2 L40 238.0 L60 231.1 L80 224.9 L100 219.7 L120 215.6 L140 212.7 L160 211.0 L180 210.4 L200 210.7 L220 211.7 L240 213.1 L260 214.7 L280 216.0 L300 216.9 L320 217.3 L340 216.8 L360 215.7 L380 213.8 L400 211.3 L420 208.4 L440 205.5 L460 202.8 L480 200.5 L500 199.1 L520 198.7 L540 199.6 L560 201.8 L580 205.4 L600 210.2 L620 216.2 L640 223.0 L660 230.4 L680 237.9 L700 245.3 L720 252.2 L740 258.2 L760 263.2 L780 267.0 L800 269.4 L820 270.5 L840 270.4 L860 269.3 L880 267.4 L900 265.0 L920 262.5 L940 260.0 L960 258.0 L980 256.5 L1000 255.8 L1020 255.8 L1040 256.6 L1060 257.9 L1080 259.6 L1100 261.5 L1120 263.2 L1140 264.5 L1160 265.0 L1180 264.6 L1200 263.0 L1220 260.2 L1240 256.1 L1260 250.9 L1280 244.7 L1300 237.7 L1320 230.4 L1340 222.9 L1360 215.8 L1380 209.3 L1400 203.7 L1420 199.4 L1440 196.4" fill="none" stroke="#2EE6FF" stroke-width="1.6" opacity="0.45"/></svg></div>
 <div class="wrap">
   <header class="bar neon">
-    <a class="logo" href="#top" aria-label="Shadow AI, হোম"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mk"/></svg></span><b>SHADOW AI</b></a>
+    <a class="logo" href="#top" aria-label="Shadow AI, হোম"><span class="mark"><img src="assets/shadow-icon.jpg" width="96" height="96" alt=""></span><b>SHADOW AI</b></a>
     <nav class="links" aria-label="প্রধান মেনু">
       <a href="#top"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>হোম</a>
       <a href="#can"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>কী কী পারে</a>
@@ -293,13 +296,12 @@ textarea.field{min-height:92px;resize:vertical;margin-bottom:12px}
       </div>
       <div class="stage" id="stage" aria-label="Shadow AI-এর 3D অ্যাভাটার">
         <div class="halo" aria-hidden="true"></div>
+        <img class="hero-pic" src="assets/shadow.jpg" width="900" height="900" alt="Shadow AI অ্যাভাটার">
         <div class="orb" aria-hidden="true"><span>SHADOW<b>AI</b></span></div>
         <svg class="bfly b1" aria-hidden="true"><use href="#bf"/></svg>
         <svg class="bfly b2" aria-hidden="true"><use href="#bf"/></svg>
         <svg class="bfly b3" aria-hidden="true"><use href="#bf"/></svg>
-        <button class="say" id="say" type="button" aria-pressed="false" hidden>কথা বলা দেখুন</button>
-        <p class="note" id="note">অ্যাভাটার লোড হচ্ছে…</p>
-      </div>
+              </div>
     </div>
 
     <ul class="chips">
@@ -421,121 +423,5 @@ textarea.field{min-height:92px;resize:vertical;margin-bottom:12px}
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="site.js"></script>
-
-<script type="importmap">
-{"imports":{
-"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/",
-"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/",
-"@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@2.1.0/lib/three-vrm.module.js"
-}}
-</script>
-<script type="module">
-const stage = document.getElementById('stage');
-const note = document.getElementById('note');
-const sayBtn = document.getElementById('say');
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function giveUp(){ note.textContent = ''; }
-
-try {
-  const THREE = await import('three');
-  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-  const { VRMLoaderPlugin, VRMUtils } = await import('@pixiv/three-vrm');
-
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  stage.appendChild(renderer.domElement);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  const light = new THREE.DirectionalLight(0xffffff, Math.PI);
-  light.position.set(0.8, 1.2, 1.6);
-  scene.add(light);
-
-  let bbox = null, vrm = null, em = null; const bones = {};
-  function frame() {
-    if (!bbox) return;
-    const H = (bbox.maxY - bbox.minY) * 1.08, cy = (bbox.maxY + bbox.minY) / 2;
-    const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-    const d = Math.max((H / 2) / half, (0.95 / 2) / (half * camera.aspect));
-    camera.position.set(0, cy + 0.03, d); camera.lookAt(0, cy, 0);
-  }
-  function resize() {
-    const w = Math.max(stage.clientWidth, 1), h = Math.max(stage.clientHeight, 1);
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); frame();
-    if (vrm) renderer.render(scene, camera);
-  }
-  new ResizeObserver(resize).observe(stage); resize();
-
-  const loader = new GLTFLoader();
-  loader.register((p) => new VRMLoaderPlugin(p));
-  loader.load('assets/shadow.vrm', (gltf) => {
-    vrm = gltf.userData.vrm;
-    try { VRMUtils.removeUnnecessaryVertices(gltf.scene); } catch (e) {}
-    try { VRMUtils.combineSkeletons(gltf.scene); } catch (e) {}
-    VRMUtils.rotateVRM0(vrm);
-    vrm.scene.traverse((o) => { o.frustumCulled = false; });
-    scene.add(vrm.scene);
-    const h = vrm.humanoid;
-    ['spine','chest','neck','head','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftHand','rightHand']
-      .forEach((n) => { bones[n] = h.getNormalizedBoneNode(n); });
-    ['Thumb','Index','Middle','Ring','Little'].forEach((f) => ['left','right'].forEach((s) => ['Proximal','Intermediate'].forEach((j) => {
-      const k = s + f + j; bones[k] = h.getNormalizedBoneNode(k); })));
-    em = vrm.expressionManager;
-    if (vrm.lookAt) vrm.lookAt.target = camera;
-    vrm.scene.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(vrm.scene);
-    bbox = { minY: box.min.y, maxY: box.max.y };
-    pose(0, 0); frame(); vrm.update(0); renderer.render(scene, camera);
-    note.textContent = '';
-    if (!reduce) sayBtn.hidden = false;
-    if (!reduce) renderer.setAnimationLoop(tick);
-  }, undefined, () => giveUp());
-
-  const rot = (b, x, y, z) => { if (b) { b.rotation.x = x; b.rotation.y = y; b.rotation.z = z; } };
-  const setE = (n, v) => { try { if (em) em.setValue(n, v); } catch (e) {} };
-
-  let talking = false, talkUntil = 0, mouth = 0, sp = 0, hv = 0, blinkT = 2.5, blinkP = -1, last = 0, t = 0;
-  function pose(time, s) {
-    const br = Math.sin(time * 1.5);
-    rot(bones.spine, 0.01 * br, 0.02 * Math.sin(time * 0.4), 0);
-    rot(bones.chest, 0.015 * br, 0, 0);
-    rot(bones.neck, 0.02 * Math.sin(time * 0.7), 0.03 * Math.sin(time * 0.5), 0);
-    rot(bones.head, 0.03 * Math.sin(time * 0.9) + s * 0.05 * Math.sin(time * 5), 0.07 * Math.sin(time * 0.45) + s * 0.05 * Math.sin(time * 2.3), 0.02 * Math.sin(time * 0.6));
-    const gL = s * (0.5 + 0.5 * Math.sin(time * 1.3)), gR = s * (0.5 + 0.5 * Math.sin(time * 1.7 + 1.9));
-    rot(bones.leftUpperArm, 0.08 + gL * 0.55, 0, 1.2 + 0.03 * Math.sin(time * 0.8) - gL * 0.12);
-    rot(bones.rightUpperArm, 0.08 + gR * 0.6, 0, -1.2 - 0.03 * Math.sin(time * 0.8 + 1.5) + gR * 0.12);
-    rot(bones.leftLowerArm, 0, -(0.22 + gL * (0.85 + 0.2 * Math.sin(time * 5))), 0);
-    rot(bones.rightLowerArm, 0, 0.22 + gR * (0.95 + 0.2 * Math.sin(time * 5.6 + 1)), 0);
-    rot(bones.leftHand, 0, 0, 0.05 * Math.sin(time * 1.1) + gL * 0.3 * Math.sin(time * 6));
-    rot(bones.rightHand, 0, 0, -0.05 * Math.sin(time * 1.3) - gR * 0.3 * Math.sin(time * 6.5));
-    ['left','right'].forEach((side) => { const sg = side === 'left' ? 1 : -1;
-      ['Index','Middle','Ring','Little','Thumb'].forEach((f) => ['Proximal','Intermediate'].forEach((j) => rot(bones[side + f + j], 0, 0, sg * 0.18))); });
-  }
-  function tick(ts) {
-    if (document.hidden || ts - last < 33) return;
-    const dt = Math.min((ts - last) / 1000, 0.1); last = ts; t += dt;
-    if (talking && ts > talkUntil) { talking = false; sayBtn.setAttribute('aria-pressed', 'false'); sayBtn.textContent = 'কথা বলা দেখুন'; }
-    const target = talking ? 0.25 + 0.45 * Math.abs(Math.sin(t * 9)) * (0.6 + 0.4 * Math.sin(t * 3.1)) : 0;
-    mouth += (target - mouth) * Math.min(1, dt * 18);
-    sp += (Math.min(1, mouth * 3) - sp) * Math.min(1, dt * 4);
-    pose(t, sp);
-    blinkT -= dt; if (blinkT <= 0 && blinkP < 0) blinkP = 0;
-    let blink = 0;
-    if (blinkP >= 0) { blinkP += dt / 0.16; blink = blinkP < 0.5 ? blinkP * 2 : Math.max(0, 2 - blinkP * 2);
-      if (blinkP >= 1) { blinkP = -1; blinkT = 2 + Math.random() * 3.5; } }
-    setE('blink', blink); setE('aa', Math.min(1, mouth * 1.2));
-    setE('ih', Math.min(1, mouth * 0.35 * (0.5 + 0.5 * Math.sin(t * 13))));
-    setE('ou', Math.min(1, mouth * 0.3 * (0.5 + 0.5 * Math.sin(t * 9 + 1))));
-    hv += ((sp < 0.05 ? 0.2 : 0) - hv) * Math.min(1, dt * 6); setE('happy', hv);
-    vrm.update(dt); renderer.render(scene, camera);
-  }
-  sayBtn.addEventListener('click', () => {
-    talking = true; talkUntil = performance.now() + 5000;
-    sayBtn.setAttribute('aria-pressed', 'true'); sayBtn.textContent = 'কথা বলছে…';
-  });
-} catch (e) { giveUp(); }
-</script>
 </body>
 </html>
