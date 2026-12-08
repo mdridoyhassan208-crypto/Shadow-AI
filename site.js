@@ -41,8 +41,11 @@
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest(".js-apk");
-    if (!a || !sb || !latest) return;
-    e.preventDefault(); startDownload();
+    if (!a) return;
+    if (a.getAttribute("href") !== "#download") return;
+    e.preventDefault();
+    if (!sb || !latest) { toast("ডাউনলোড এখন পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।", "err"); return; }
+    startDownload();
   });
 
   function startDownload() {
